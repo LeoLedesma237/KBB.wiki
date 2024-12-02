@@ -5,7 +5,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 # Protocols
 
-- dry-EEG data collection protocol: [KBB Dry-EEG Data Collection Protocol](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Dry%E2%80%90EEG-Data-Collection-Protocol)
+- dry-EEG data collection protocol: [KBB Dry-EEG Data Collection Protocol](https://github.com/LeoLedesma237/KBB/wiki/KBB-Dry%E2%80%90EEG-Data-Collection-Protocol)
 
 
 ---
@@ -34,13 +34,13 @@ This section covers all of the scripts used to get through the screening scoring
 
 - A general summary of the scripts below and what they are doing:
 
-- In depth CFM2-4 and Birbeck Epilepsy Scoring: [KBB CFM2-4 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-Birbeck-Epilepsy-Scoring)
+- In depth CFM2-4 and Birbeck Epilepsy Scoring: [KBB CFM2-4 and Birbeck Scoring](https://github.com/LeoLedesma237/KBB/wiki/KBB-CFM2%E2%80%904-and-Birbeck-Epilepsy-Scoring)
 
-- In depth CFM5-17 and Birbeck Epilepsy Scoring: [KBB CFM5-17 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM5%E2%80%9017-and-Birbeck-Epilepsy-Scoring)
+- In depth CFM5-17 and Birbeck Epilepsy Scoring: [KBB CFM5-17 and Birbeck Scoring](https://github.com/LeoLedesma237/KBB/wiki/KBB-CFM5%E2%80%9017-and-Birbeck-Epilepsy-Scoring)
 
-- In depth CFM2-4 and CFM5-17 cleaning before matching: [KBB CFM2-4 and CFM5-17 DD Data WorkFlow Part 1](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-CFM5%E2%80%9017-DD-Data-Work%E2%80%90Flow-Part-1)
+- In depth CFM2-4 and CFM5-17 cleaning before matching: [KBB CFM2-4 and CFM5-17 DD Data WorkFlow Part 1](https://github.com/LeoLedesma237/KBB/wiki/KBB-CFM2%E2%80%904-and-CFM5%E2%80%9017-DD-Data-Work%E2%80%90Flow-Part-1)
 
-- Fuzzy Matching HOH IDs for quality control purposes: [KBB Fuzzy Matching HOH IDs](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Fuzzy-Matching-HOH-IDs)
+- Fuzzy Matching HOH IDs for quality control purposes: [KBB Fuzzy Matching HOH IDs](https://github.com/LeoLedesma237/KBB/wiki/KBB-Fuzzy-Matching-HOH-IDs)
 
 - Manually matching procedure: [KBB CFM2-4 and CFM5-17 Matching WorkFlow Part 2](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-CFM5%E2%80%9017-Matching-Work%E2%80%90Flow-Part-2)
 
