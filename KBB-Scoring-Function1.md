@@ -3,6 +3,7 @@
 This wiki breaks down 'Scoring Function1' which is used to score the following tasks:
 - Triangles
 - LetterDigit
+- Pattern Reasoning
 
 ## View the code
 - [Scoring Function1](https://github.com/LeoLedesma237/KBB/blob/main/Scoring/scoring_functions/Scoring_FUNCTION1.R)
@@ -22,6 +23,7 @@ This wiki breaks down 'Scoring Function1' which is used to score the following t
 
 ## Output
 The scored dataframe is returned with the addition of the following variables:
+- `StopRule_Num`: The stop rule number parameter used
 - `CDK`: The number of 'child does not know' (CDK) for each row
 - `NRG`: The number of 'no response given' (NRG) for each row
 - `SR_Met`: Indicator of the stop rule being met (yes/no)
