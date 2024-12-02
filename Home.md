@@ -49,7 +49,7 @@ This section covers all of the scripts used to get through the screening scoring
 
 # Scoring Functions
 
-- Overview of Scoring Function1 [KBB Scoring Function1](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Scoring-Function1)
+- Overview of Scoring Function1 [KBB Scoring Function1](https://github.com/LeoLedesma237/KBB/wiki/KBB-Scoring-Function1)
 
 
 
