@@ -1,9 +1,12 @@
 # Overview
 
 This wiki breaks down 'Scoring Function1' which is used to score the following tasks:
-- Triangles
-- LetterDigit
-- Pattern Reasoning
+
+- Pattern Reasoning 
+- Pediatric Symptom Checklist 
+- Receptive Vocabulary 
+- Triangles 
+- LetterDigitSpan
 
 ## View the code
 - [Scoring Function1](https://github.com/LeoLedesma237/KBB/blob/main/Scoring/scoring_functions/Scoring_FUNCTION1.R)
@@ -12,13 +15,13 @@ This wiki breaks down 'Scoring Function1' which is used to score the following t
 
 #### 1. dataframe
 - A dataframe with **scored** items only (no IDs, demographics, or any other variables) must be specified as the first argument
-- Scored items mean they contain values indicating points to be summed across columns (ex: 0, 1, 2)
+- Scored items are variables with numeric values that can be added to calculate a performance score
 - Each row must represent the data of one child
 
 #### 2. Stop Rule
 - A stop rule must be provided 
 - This stop rule has two functions:
-    - Score items before the stop rule
+    - Sums the numeric values of items before the stop rule
     - Indicate if the stop rule was violated by testers
 
 ## Output
