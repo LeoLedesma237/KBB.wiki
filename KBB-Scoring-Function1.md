@@ -33,4 +33,4 @@ The scored dataframe is returned with the addition of the following variables:
 - `SR_items`: The number of items given **before** reaching the stop rule for each row
 - `SR_Violated`: Indicator of the stop rule being violated ('Yes' = violated; 'No' = Not violated; '-' = Stop Rule Not Met)
 - `NA_num`: The number of NA's **before** the stop rule for each row
-- `Performance`: The sum of the values for each row- representing their raw score for the task. This converts 'CDK', 'NRG', and 'NAs' into 0's. 
+- `Performance`: The sum of the values for each row **before** the stop rule- representing their raw score for the task. This converts 'CDK', 'NRG', and 'NAs' into 0's. 
