@@ -96,7 +96,7 @@ Using the information from above, set up the EEG system. This means connect the 
 
 Take a measuring tape and wrap it around the top of the head, then use the value in centimeters to pick the appropriate cap size. 
 
-<img width="400" alt="Screen Shot 2024-07-12 at 4 24 20 PM" src="https://github.com/user-attachments/assets/9a2bcc69-04c7-4cbc-b077-67b40cf54978">
+<img width="400" alt="Screen Shot 2024-07-12 at 4 24 20 PM" src="https://github.com/user-attachments/assets/e1b410f4-4446-4685-8995-ba1726d11797">
 
 As mentioned these are the two cap sized we currently have:
 - M: 48-54 
@@ -111,16 +111,15 @@ Sit on a chair and place the electrode bundle *splitter box* on the back of your
 
 To screw in an electrode, place the electrode in its respective gear then turn that gear clockwise with your thumb and index finger while adding a little pressure on the top of the electrode with your other hand. 
 
-<img width="375" alt="Screen Shot 2024-07-12 at 12 26 26 PM" src="https://github.com/user-attachments/assets/9632c1ac-159a-45e5-8b05-a21fb29f78a1"> 
-
-<img width="425" alt="Screen Shot 2024-07-12 at 4 37 08 PM" src="https://github.com/user-attachments/assets/df4b791b-6817-4731-8d86-5199b3da4e9d">
-
 
 ## Step 4: Inserting the flat QuickBits into frontal electrodes
 
 There are three types of QuickBits that can be placed onto the electrode tips. By default, electrodes 2-31 should have the medium yellow QuickBits already placed in (they can be taken out). For electrodes 1 (Fp1), 32 (Fp2), and the ground, we should use the flat heads. Underneath the cap, insert the flat heads into each electrode- add a little bit of pressure to do this. Again this is done after the electrodes have already been screwed in. 
 
-<img width="400" alt="Screen Shot 2024-07-12 at 4 26 38 PM" src="https://github.com/user-attachments/assets/91ba573c-33fc-43be-a7cd-fd5351bf484a">
+ |Underside of the dry-EEG Cap|
+|----------------------------|
+|<img width="350" alt="Screen Shot 2024-07-12 at 4 26 38 PM" src="https://github.com/user-attachments/assets/420fd394-3aa7-42fd-9065-a17267fa2609"> |
+
 
 
 ## Step 5: Placing the cap on the participant's head
@@ -133,10 +132,7 @@ Clip the electrode bundle to the back of the participant's clothing. Next, hold 
 4) chin strap is added
 5) the electrode nodes (white circles) are strapped to the sides of the cap  
 
-<img width="400" alt="Screen Shot 2024-07-12 at 4 44 38 PM" src="https://github.com/user-attachments/assets/72a3a7c5-cdb4-4ea6-a652-31774b8e9c21">
-
-
-<img width="375" alt="Screen Shot 2024-07-12 at 4 28 55 PM" src="https://github.com/user-attachments/assets/54a8c09b-e8fc-4b6a-be5a-94c54e0f3039">
+<img width="400" alt="Screen Shot 2024-07-12 at 4 44 38 PM" src="https://github.com/user-attachments/assets/25abbc5c-f5b1-404b-b6e5-550f04f46677">
 
 
 ## Step 6: Plugging the electrode bundle and ground into amplifier
@@ -167,50 +163,35 @@ You can check the impedance using the second icon (rectangle) in BrainVision Rec
 
 The electrodes should be all red, this is to be expected and will likely not change. The ground may be green or yellow, if so it will make the next part easier. We need to make sure that the Ground electrode, the reference electrode (Pz, 13) and another electrode are **less than 500 k0hms**. This should be easy to do. You can use your mouse curser to identify what the impedance is for an electrode by placing the cursor over that electrode in this window. 
 
-![Impedance](https://github.com/user-attachments/assets/d60430e9-3fa5-4a3e-9c31-f1bf6c829643)
 
 ## Step 9: Switching to Monitor mode and twisting in electrodes 
-
-Click on the first icon (the eye)
-
-Make sure the filter setting is on by clicking on the waves icon (three blue squiggly lines next to the 'i' icon). For the **'Dry_EEG32.rwksp'** workspace, the filter should be keeping in frequencies between 0.5 and 45 Hz. 
-
-![BrainRecording1_red2](https://github.com/user-attachments/assets/3c9faef0-98d1-4f4e-89c6-b1eff1fdbb6c)
-
-Make sure that you are viewing this in the correct scale! There should a 100 microVolts (uV) in the bottom left part of the screen, if this number is not equal to 100 (it is 200 or maybe 50), then click on the icons in red to manipulate the scale.
-
-![BrainRecording1_red](https://github.com/user-attachments/assets/baa6ee97-d45c-4440-9ca3-42ff4a85d69f)
-
-Communicate with the participant about what you will now start doing. That you will be twisting the electrodes in and moving hair around in the process. Mention that they will feel pressure and that if it becomes uncomfortable that they should let you know!
+- Click on the 'eye' icon to go into 'Monitor' mode. Make sure the filter setting is on (three blue squiggly lines next to the 'i' icon- for LEO, the filter setting is between frequencies 0.5 Hz and 45 Hz). 
+- Make sure that you are viewing the channels at a scale of 100 microVolts on the bottom left corner. 
+- Start twisting in the electrodes into their respective gears. Additionally, move the electrode up down/left right and in squiggly motions. Do this for all of the electrodes and keep squiggling them around (should take 5-7 minutes).
+- After this is done, the quality of the electrodes should look better than when initially started
 
 
-Now start twisting in all of the electrodes. Most of them should be twisted all the way in. If the participant complains of great discomfort then untwist that electrode. After twisting wiggle the electrode around. You can go up/down left/right or in circles. The goal is to move the hair around to make better contact with the scalp. 
+| Bad Data Quality|  Better Data Quality (But Still Needs Work)  |
+|-----------------|-------------------------|
+| <img width="550" alt="Screen Shot 2024-07-12 at 4 44 38 PM" src="https://github.com/user-attachments/assets/eadc8e6d-97ff-46a3-ad6d-84b11848e87d">| <img width="550" alt="Screen Shot 2024-07-12 at 4 44 38 PM" src="https://github.com/user-attachments/assets/a3300fb6-441d-4117-a85b-5bee61114234">  
 
 
 ## Step 10: Fixing remaining noisy electrodes
 
-After you twist in several electrodes and move the electrodes around in a left/right up/down or squiggly motion, you will see visually that the data quality will start to improve. Eventually there will be a few electrodes that will look considerably noisier than the rest, this is an indication that you are almost done. The next step is to go to these noisy electrodes one by one and either twist them in more or wiggle them around until better connections are made. 
+Following the steps from above will lead to better data quality. Eventually there will be a few channels left that need to be further focused on. You will have to find them! 
 
-![BrainRecording2](https://github.com/user-attachments/assets/a37f791d-6501-4173-9bb3-f26b98d553ac)
-
-To find which electrodes need more work on the cap, you can use the image below as a guide. From the noisy electrodes above, FC1, C3, CP6, CP2, Cz, FC2, F4 and a couple of others need more attention. The image below informs you of where the electrodes on the cap are- keep in mind these will have numbers so use your best judgment to guess where the channel is. Once found, wiggle it around a bit and look visually at the screen, if found the electrode should skyrocket out of view. 
-
-Additionally, the electrode names also give you clues about where to look. These names start with a letter (F = frontal, C = central, T = temporal, P = Parietal, O = Occipital) which give you information about the scalp region they are located in. If you see FC then that would mean FrontalCentral. The numbers themselves in the name give in you information about lateralization, with even numbers being on the right side of the scalp and odd on the left. If the name ends with a 'z' then that means it is in the midline of the cap. 
+Electrode names indicate the position of the electrodes on the head. The letter (F = frontal, C = central, T = temporal, P = Parietal, O = Occipital) indicates the scalp region while the numbers tell you how far the electrode is from the midline (the bigger the number, the father away it is). Additionally, odd numbers are on the left side and even numbers on the right. Electrodes ending in a 'z' represent the midline. 
 
 **TP9** and **TP10** are the electrodes behind the ears. 
 
 ![Screenshot 2024-08-09 093445](https://github.com/user-attachments/assets/b541af26-f9b0-4377-8415-0eb7bead82f3)
 
+In a few cases, noisy channels might be due to a participants thick hair. In these cases replace the yellow QuickBit with a red one. 
 
-In cases where some electrodes continue to look noisy, this indicates that there is a poor connection between the QuickBit and the participant's scalp. If there is a braid in the way preventing this connection, then move QuickBit around the braid for it to make contact with the scalp. If the QuickBit is not long enough to do so, you can always remove the QuickBit (yellow) and replace it with a red one. Please only do this for electrodes TP9 TP10 or other electrodes that are close to the edge of the cap- do not do this for electrodes that required the full cap to be removed. 
+| Acceptable Data Quality|
+|------------------------|
+|<img width="800" alt="Screen Shot 2024-07-12 at 4 26 38 PM" src="https://github.com/user-attachments/assets/22cc665d-74c4-4bcf-a64d-db7b47d5556b">|
 
-
-<img width="573" alt="Screen Shot 2024-07-12 at 5 28 44 PM" src="https://github.com/user-attachments/assets/2e4aa00e-f207-45e6-97d2-4671776a1961">
-
-
-Once everything is corrected for, the final data should look like below. If so you can begin the recording. Notice the scale is still the same at 100 microVolts. 
-
-![BrainRecording3](https://github.com/user-attachments/assets/92604950-1412-45a4-93ce-13621871fb1d)
 
 ## Step 11: Explaining EEG movement artifacts to the participant
 
@@ -260,7 +241,7 @@ Go to the tablet and click on 'My Files'. Then on the left side click on 'Intern
 
 Before starting the task itself, we need to make sure that the dry-EEG data is being collected for a few seconds. BrainVision Recorder should already be open. What you will want to do is click on the 'Start/ Resume Recording' button, it has a green triangle on it that looks like a play button. 
 
-![StartRecording](https://github.com/user-attachments/assets/2a023f83-b285-4496-97e6-7daa123a0d5d)
+![StartRecording](https://github.com/user-attachments/assets/1debac67-0986-4213-9aa0-41327de1b7f0)
 
 You will then need to choose where this file gets saved and what the filename will be. Each EEG file will be saved in their own folder- this is to make organization easier. Below is a table of how each type of task should be saved and where. You will want to click on Desktop > dryEEG data to get to these saved folders. Each filename will be named by the child's ID followed by the task type. Here are some examples:
 
@@ -285,11 +266,11 @@ You can also check how long the recordings are by viewing the Elapsed Time near 
 
 To stop a recording, press the red square button below. 
 
-![StopRecording](https://github.com/user-attachments/assets/b6dd1367-8a27-4dfe-bbe7-374c2362e048)
+![StopRecording](https://github.com/user-attachments/assets/ad36b147-c007-47ed-a478-1698230cdccf)
 
 Also, every time you make a new recording, a window will pop up asking to append the data. We will press 'No'.
 
-![AppendData](https://github.com/user-attachments/assets/7a6ed0b9-ca6b-49c0-ad29-ae0a77c7cde2)
+![AppendData](https://github.com/user-attachments/assets/6579b972-e2a2-49d0-8b41-228a50beaed1)
 
 *Starting PsychoPy*
 
@@ -345,9 +326,6 @@ Once the cap is off, unplug the electrode bundle from the amplifier and remove t
 Hold the dry-EEG cap inside out, which will expose all of the electrode QuickBits (It might be easier if you have the electrode bundle over your neck just like in **Step 4**). Take the dry-EEG cleaning spray bottle and spray ~4 times onto a towel. DO NOT SPRAY THE QUICKBITS DIRECTLY. Take this towel and gently wipe over the exposed electrode Quickbits. Aka the electrodes that were making contact with the scalp. Once wiped (should take a minute or so), take the dry side of the towel and wipe them dry.  
 
 Also, do the same procedure for the chin strap.
-
-<img width="500" alt="Screen Shot 2024-07-19 at 6 39 00 PM" src="https://github.com/user-attachments/assets/12c46fac-1fdf-4ecc-aac5-3b5aa00675e4">
-
 
 ## Step 19: Removing the flat QuickBits and electrodes
 
