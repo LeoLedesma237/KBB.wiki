@@ -6,6 +6,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 # Protocols
 
 - dry-EEG data collection protocol: [KBB Dry-EEG Data Collection Protocol](https://github.com/LeoLedesma237/KBB/wiki/KBB-Dry%E2%80%90EEG-Data-Collection-Protocol)
+- KBB renaming EEG files: [KBB renaming EEG files](https://github.com/LeoLedesma237/KBB/wiki/KBB-renaming-EEG-files)
 
 
 ---
