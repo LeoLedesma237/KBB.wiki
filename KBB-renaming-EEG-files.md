@@ -12,7 +12,7 @@ Additionally, these file names are also saved **within** the text files created 
 
 1. Identify the file names that were named incorrectly
 
-| Incorrect Named Files |
+| Incorrectly Named Files |
 |-----------------------|
 | <img width="583" alt="Screenshot 2025-03-11 at 3 44 02 PM" src="https://github.com/user-attachments/assets/12390e7c-3425-4cc4-b790-36ee556090f4" /> |
 
