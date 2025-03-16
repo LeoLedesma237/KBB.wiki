@@ -342,7 +342,7 @@ After EEG recordings, we **must** recharge the battery at MRT offices. Forgettin
 
 ## Step 22: Upload the data to the Desktop Computer
 
-Use the LaCie device to save all of the EEG data. Then upload that information into the desktop. Use the 'skip' button when it pops up to save time. You must save the Recording excel file separately- do not skip for that one. 
+Use the LaCie device to save all of the EEG data. Then upload that information into the desktop. Use the 'skip' button when it pops up to save time. You must save the Recording excel file separately- do not skip for that one. Make sure before transferring over files that they are **named correctly**: no typos in the ids, containing the underscore, having the correct name for the task after the id (ex: `_EO`, `_EC`, `_MMN`, `_CPT` 
 
 We will save the data in this specific location:
 
