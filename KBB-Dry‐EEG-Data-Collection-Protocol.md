@@ -343,3 +343,18 @@ After EEG recordings, we **must** recharge the battery at MRT offices. Forgettin
 ## Step 22: Upload the data to the Desktop Computer
 
 Use the LaCie device to save all of the EEG data. Then upload that information into the desktop. Use the 'skip' button when it pops up to save time. You must save the Recording excel file separately- do not skip for that one. 
+
+We will save the data in this specific location:
+
+```
+C:\Users\KBB DATA ENTRY\Desktop\KBB\Data\RAW_DATA
+```
+
+Additionally there is a short cut to reach this directory on the left side bar (highlighted in the image below). 
+
+| EEG Data Directory  ShortCut|
+|-----------------------------|
+| <img width="700" alt="Screenshot 2025-03-15 at 7 33 59 PM" src="https://github.com/user-attachments/assets/c0f8c572-c350-4e83-90b7-93cd2e589725" /> |
+
+
+
