@@ -25,11 +25,28 @@ There will be two techniques implemented to handle missing data, which are depen
 ## Assessments
 Here is a comprehensive table describing the assessments and their scoring approaches.
 
-| Assessment | Measure | Age Grouping | Scoring Technique | Missing Data | Notes |
-|------------|---------|--------------|-------------------|--------------|-------|
-| Physical data  | Eyesight | No grouping | Standardized Thresholds | Will Not Report if Missing |We will use thresholds that correspond to seeing ability for the Snellen test |
-| Physical data | Hearing | No grouping | Standardized Thresholds | Will Not Report if Missing | We will use thresholds that correspond to hearing ability for an audiometer test |
-| PSC | Mental Health | No Age Grouping | 2PL if n >= 150 else Z-scores | IRT handles or mean interpolation | 
+| Assessment | Measure | Age Range |Age Grouping | Scoring Technique | Missing Data | Scale & Item Num |
+|------------|---------|-----------|-------------|-------------------|--------------|------------------|
+| Physical data  | Eyesight | 3-18 | No Grouping | Standardized Thresholds | Will Not Report if Missing | Does not Apply |
+| Physical data | Hearing | 3-18 | No Grouping | Standardized Thresholds | Will Not Report if Missing | Does not Apply |
+| PSC | Mental Health | 3-18 | No Age Grouping | GRM if n >= 200 else Z-scores | IRT handles or mean interpolation | 4 scales; 40 items; trichotomous items |
+| CBC 3-6 | Mental Health | 1.5 - 6 | No Age Grouping | GRM if n >= 200 else Z-scores  | IRT handles or mean interpolation | 
+
+
+
+## Age Grouping Justification
+
+### Eyesight
+
+
+### Hearing
+
+
+### PSC
+This assessment is identical to the PSC-35 items except we introduced 5 additional items at the end of the questionnaire. The first 35 items load onto the scales **Internalizing Problems**, **Externalizing Problems**, and **Attention Problems**. The four scale is currently unknown. Each item asks about a negative behavior or thought and its frequency is the response (0= Never; 1 = Sometimes; 2 = Often), thus the items are **trichotomous**.
+
+
+### CBC 3-6
 
 
 
