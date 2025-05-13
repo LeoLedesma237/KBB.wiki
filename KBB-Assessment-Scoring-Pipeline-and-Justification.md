@@ -30,7 +30,7 @@ Here is a comprehensive table describing the assessments and their scoring appro
 | CBC 3-6 | Mental Health | 1.5-6 | No Age Grouping | GRM if n >= 200 else z-scores  | IRT handles or mean interpolation | 7 syndrome scales; 3 broadband scales; 5 DSM-Orientated scales; 100 items; trichotomous items |
 | CBC 6-18 | Mental Health | 6-18 | 6-11; 12-18 | GRM is n >= 200 else z-scores | IRT handles or mean interpolation | 8 syndrome scales; 3 broadband scales; 113 items; trichotomous items |
 | Receptive Vocabulary | Receptive Vocabulary | 3-18 | 2-4; 5-6; 7-8; 9-14; 15-19 | 2PL if n>= 150 else z-scores | IRT handles or mean interpolation | One composite score; 30 items |
-| Pattern Reasoning | Fluid Reasoning | 5-18 | 4-8; 9-12; 13-15; 16-19 |  GRM & 2PL if n>= 200 else z-scores | IRT handles or mean interpolation | One composite score; 36 items |
+| Pattern Reasoning | Fluid Reasoning | 5-18 | 4-6; 7-9; 9-11; 12-14; 15-18 |  GRM & 2PL if n>= 200 else z-scores | IRT handles or mean interpolation | One composite score; 36 items |
 | Triangles | Spatial Reasoning | 3-18 | 2-4; 5-6; 7-8; 9-13; 14-19; | 2PL if n>= 150 (children 2-6) or GRM & 2PL if n>= 200 (children 7-18) else z-scores | IRT handles or mean interpolation | One composite score; 27 items; scored differently depending on age |
 | Letter and Digit Span | Working Memory | 3-18 | 2-4; 5-6; 7-8; 9-12; 13-19 | 2PL if n>= 150 else z-scores | IRT handles or mean interpolation | One composite score; 64 items |
 
@@ -93,6 +93,18 @@ Additionally, the age effect is very steep between 2-9 years, with the mean incr
 | Receptive Vocabulary Scores Across Age | Receptive Vocabulary Sample Size by Age |
 |----------------------------------------|-----------------------------------------|
 | ![Screenshot 2025-05-10 at 6 56 08 PM](https://github.com/user-attachments/assets/aeb3521c-7172-4eec-bef8-354f188a1727) | <img width="376" alt="Screenshot 2025-05-12 at 9 24 15 PM" src="https://github.com/user-attachments/assets/5f0fdc13-1c41-4e48-b5e8-d705e6eb3172" /> |
+
+## Pattern Reasoning
+Here we have the scores for Pattern Reasoning. Items 1-9 have dichotomous responses, meaning the item can either be incorrect (0) or correct. The remaining items (11-36) have the possibility to earn an additional bonus point if the response was done under a specific amount of time. Thus for this dataset, some of the items will be scored using 2PL and the remaining with GRM. Additionally the bonus point system applies to all ages, thus every child was scored the same way. 
+
+The distribution of scores for this data is very interesting. When looking at the mean performance across age, we see that performance looks similar 4-8 years old, followed by a slight increase in performance between 9-12, some more drastic increases between 13, 14 & 15 and then performance levels off up to 18. When looking at the variability in performance, we see that children 4-11 have less variability in performance compared to the older kids. 
+
+Due to the narrow age ranges and small sample sizes within them- there are so far not enough children to use an IRT techniques. 
+
+
+| Pattern Reasoning Scores Across Age | Pattern Reasoning Sample Size by Age |
+|-------------------------------------|--------------------------------------|
+| <img width="629" alt="Screenshot 2025-05-12 at 10 55 59 PM" src="https://github.com/user-attachments/assets/903f2133-d177-4815-9d26-5de6020f563a" /> |  <img width="458" alt="Screenshot 2025-05-12 at 11 10 50 PM" src="https://github.com/user-attachments/assets/b2252c32-21b1-4715-b765-e0d5dbbafa85" /> |
 
 
 ## Triangles
