@@ -13,6 +13,11 @@ Depending on the task, some of the data will be grouped by age ranges before the
 ## Missing Data
 There will be two techniques implemented to handle missing data, which are dependent on the scoring method. For the physical assessments that require standardized thresholds, we will not be scoring ability if their data is missing. For any tasks that are eligible for the 2PL or GRM approach, their missing data will be handled by the model, since it can do that. For any tasks that we have to use z-scores, the missing data for each subject will be interpolate by their respective mean performance.  
 
+However, **there is a limit to how much data can be interpolated** and this is also based on what approach we use to score the data. If we get to use IRT models then we will drop scores from subjects whose theta values SE are equal to or larger than .30 (as ChatGPT recommends). For the z-score scoring approach, we will drop scores if they are missing more than 10% of the data. Lastly, this applies to unidimensional data- thus, behavioral assessments with multiple scales will all need to be checked individually for missing data!
+
+## Additional Caveat to IRT Models
+It is simply not enough to just run IRT models on data that meet the required sample size, we will also need to test whether or not the model produced good theta estimates and whether items within the dataset are reliable or capturing any meaningful data. Thus, all datasets that use IRT will need to be further evaluated in a different wiki page. 
+ 
 
 ## Assessments
 Here is a comprehensive table describing the assessments and their scoring approaches.
@@ -25,13 +30,15 @@ Here is a comprehensive table describing the assessments and their scoring appro
 | CBC 3-6 | Mental Health | 1.5-6 | No Age Grouping | GRM if n >= 200 else z-scores  | IRT handles or mean interpolation | 7 syndrome scales; 3 broadband scales; 5 DSM-Orientated scales; 100 items; trichotomous items |
 | CBC 6-18 | Mental Health | 6-18 | 6-11; 12-18 | GRM is n >= 200 else z-scores | IRT handles or mean interpolation | 8 syndrome scales; 3 broadband scales; 113 items; trichotomous items |
 | Receptive Vocabulary | Receptive Vocabulary | 3-18 | 2-4; 5-7; 8-10; 11-14; 15-19 | 2PL if n>= 150 else z-scores | IRT handles or mean interpolation | One composite score; 30 items |
-| Pattern Reasoning | Fluid Reasoning | 5-18 | 4-8; 9-12; 13-15; 16-19 |  GRM & 2PL is n>= 200 else z-scores | IRT handles or mean interpolation | One composite score; 36 items |
-| Triangles | Spatial Reasoning | 3-18 | 2-4; 5-7; 8-10; 11-14; 15-19; | GRM & 2PL is n>= 200 else z-scores | IRT handles or mean interpolation | One composite score; 27 items; first |
+| Pattern Reasoning | Fluid Reasoning | 5-18 | 4-8; 9-12; 13-15; 16-19 |  GRM & 2PL if n>= 200 else z-scores | IRT handles or mean interpolation | One composite score; 36 items |
+| Triangles | Spatial Reasoning | 3-18 | 2-4; 5-6; 7-9; 10-13; 14-19; | 2PL if n>= 150 (children 2-6)| GRM & 2PL if n>= 200 (children 7-18) else z-scores | IRT handles or mean interpolation | One composite score; 27 items; scored differently depending on age |
 | Letter and Digit Span | Working Memory | 3-18 | 2-4; 5-8; 9-12; 13-18 | 2PL if n>= 150 else z-scores | IRT handles or mean interpolation | One composite score; 64 items |
 
 ## Age Grouping Justification
 
-The following information was obtained from the `Age_Group_Justification_(Parent_Report).RMD` available in the KBB GitHub. 
+The following information was obtained from the `Age_Group_Justification_(Parent_Report).RMD` available in the KBB GitHub. These are essentially preliminary scores calculated by taking the sum of correct scores or the sum of responses across items for their corresponding unidimensional scale. Thus, these scores will be subject to change when recalculated again for the parent report. 
+
+Additionally, the sample size showcased below corresponds to fully completed assessments. This was ensured by removing all rows (observations) where there was a missing value for the total sum score. The datasets below were calculated on May 10th 2025- since data collection is on going, the sample size produced on a later date will be larger than what is shown below. 
 
 ### Eyesight
 Every child's eyesight is assessed using the same thresholds which represent level of impairment. Thus, we will follow the guidelines already available to score seeing ability for the Snellen test.
@@ -46,7 +53,8 @@ From our graphs below, there are several children at and above this 24 score thr
 
 | PSC Scores Across Age | PSC Sample Size by Age |
 |-----------------------|------------------------|
-|  ![Screenshot 2025-04-26 at 4 49 07 PM](https://github.com/user-attachments/assets/fd554349-d859-40db-8fca-4dd2258f21da) | ![Screenshot 2025-04-26 at 4 52 33 PM](https://github.com/user-attachments/assets/aec13932-7d28-4a53-9a34-59d1a1f12d64) |
+|  ![Screenshot 2025-05-10 at 6 36 45 PM](https://github.com/user-attachments/assets/c268d642-1379-4442-acc8-2ab3e63d57f2) | !![Screenshot 2025-05-10 at 6 37 10 PM](https://github.com/user-attachments/assets/a1da4663-fe30-4613-8f5b-a21638ed529f) |
+
 
 
 ### CBC 3-6
@@ -57,7 +65,9 @@ From our graphs below, we see that across age scores for all scales tend to be s
 
 | CBC 3-6 Scale Scores Across Age | CBC 3-6 Sample Size by Age |
 |---------------------------------|----------------------------|
-| ![Screenshot 2025-04-26 at 5 11 29 PM](https://github.com/user-attachments/assets/bb4e1ca3-e86d-4865-8196-58ba029aca3c) | ![Screenshot 2025-04-26 at 5 10 29 PM](https://github.com/user-attachments/assets/ff96d178-9ad8-49e6-bbd2-74f4202d08ac) |
+| ![Screenshot 2025-05-10 at 6 38 15 PM](https://github.com/user-attachments/assets/b85f1410-9e17-44b6-96b5-544f3c69ab77) | ![Screenshot 2025-05-10 at 6 38 37 PM](https://github.com/user-attachments/assets/5e60f9a4-ffd2-42a1-aa6b-ebd01965d1ae) |
+
+
 
 ### CBC 6-18
 This is the Child Behavior Checklist designed for children 6-18 years old. This is an extremely comprehensive tests with many scales. We first start with **8 syndrome scales** which are: Anxious/Depressed, Withdrawn/Depressed, Somatic Complaints, Social Problems, Thought Problems, Attention Problems, Rule-Breaking Behavior, Aggressive Behavior, Other Problems. Then we have **3 broadband scales** which are: Internalizing Problems, Externalizing Problems, and Total Problems (Uses Other Problems). Each item asks about the frequency of problematic behaviors (0= Not True (as far as you know); 1 = Somewhat or Sometimes True; 2 = Very True or Often True), thus the items are **trichotomous**. 
@@ -69,11 +79,25 @@ Overall there is no apparent reason to group children by age differently than ho
 
 | CBC 6-18 Scale Scores (6-11) | CBC 6-18 Scale Scores (12-19) | CBC 6-18 Sample Size by Age |
 |------------------------------|------------------------------|-----------------------------|
-| ![Screenshot 2025-04-26 at 5 11 29 PM](https://github.com/user-attachments/assets/bb4e1ca3-e86d-4865-8196-58ba029aca3c) | ![Screenshot 2025-04-26 at 5 58 08 PM](https://github.com/user-attachments/assets/0fe98e90-12d1-41e5-8bc5-7aab97240353) | ![Screenshot 2025-04-26 at 5 58 41 PM](https://github.com/user-attachments/assets/47f606dd-b443-4a91-9a00-81430b41cbe0) |
+| ![Screenshot 2025-05-10 at 6 39 33 PM](https://github.com/user-attachments/assets/2fbba208-65cc-4d6d-8186-c09c4fd687c9) | ![Screenshot 2025-05-10 at 6 39 48 PM](https://github.com/user-attachments/assets/1b2fc76e-4157-47c6-96e9-8a0e7216fe9a) | ![Screenshot 2025-05-10 at 6 40 14 PM](https://github.com/user-attachments/assets/d16b6d5d-6717-4dac-b646-e89af72d73f6) |
+
 
 ## Receptive Vocabulary
+This is a measure of receptive vocabulary and it is given to all ages within the study. All items correspond to receptive vocabulary, making it a unidimensional dataset. The initial questions have four possible responses- however we have converted these responses into 0 and 1's, which indicate incorrect and correct responses to run the 2PL model. 
+
+In this dataset, we see that there is a clear effect of Age on Receptive Vocabulary performance that diminishes around age 10. However, the effect only diminishes because there looks to be a **ceiling effect**. Thus, there are clear limitations to how well this task captures receptive vocabulary performance after this age, and these performance scores may not be reliable with the exception of better capturing poor performers. 
+
+Additionally, the age effect is very steep between 2-9 years, with the mean increasing from ~13 to ~26 correct, nearly double! Because of this, narrow age ranges were used to mitigate this effect, but even with these age ranges, it is still present in the data- thus interpretation will also need some caution, but we are seeing pretty poor performers across the ages within an age group, so it is not too much of a big deal. 
+
+| Receptive Vocabulary Scores Across Age | Receptive Vocabulary Sample Size by Age |
+|----------------------------------------|-----------------------------------------|
+| ![Screenshot 2025-05-10 at 6 56 08 PM](https://github.com/user-attachments/assets/aeb3521c-7172-4eec-bef8-354f188a1727) | ![Screenshot 2025-05-10 at 6 56 34 PM](https://github.com/user-attachments/assets/5a0e9490-c7d5-4d02-92b0-228ed454b760) |
 
 
+## Triangles
+Triangles was very tricky to score and the scoring changes drastically if the child is 7 years or older. For children younger than 7, there is no influence of time in their scores. Thus, if they get an item correctly they will always receive a score of 1 and if they get an item incorrectly then they will receive a score of 0 (this was manually checked to be true). For children older than 7, code was written to score items 11-16, 17-22, and 23-27 differently from the younger kids and differently from each other. All of these items have a max tine threshold that if exceeded will automatically get that item a score of 0. For items 17-22, there is an opportunity to win a bonus point if responded to correctly and under a specific time threshold. For items 23-27, there is an opportunity to win up to two bonus points if responded to correctly and under specific time thresholds. 
+
+Because of this 
 
 
 
