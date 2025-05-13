@@ -31,8 +31,8 @@ Here is a comprehensive table describing the assessments and their scoring appro
 | CBC 6-18 | Mental Health | 6-18 | 6-11; 12-18 | GRM is n >= 200 else z-scores | IRT handles or mean interpolation | 8 syndrome scales; 3 broadband scales; 113 items; trichotomous items |
 | Receptive Vocabulary | Receptive Vocabulary | 3-18 | 2-4; 5-7; 8-10; 11-14; 15-19 | 2PL if n>= 150 else z-scores | IRT handles or mean interpolation | One composite score; 30 items |
 | Pattern Reasoning | Fluid Reasoning | 5-18 | 4-8; 9-12; 13-15; 16-19 |  GRM & 2PL if n>= 200 else z-scores | IRT handles or mean interpolation | One composite score; 36 items |
-| Triangles | Spatial Reasoning | 3-18 | 2-4; 5-6; 7-9; 10-13; 14-19; | 2PL if n>= 150 (children 2-6)| GRM & 2PL if n>= 200 (children 7-18) else z-scores | IRT handles or mean interpolation | One composite score; 27 items; scored differently depending on age |
-| Letter and Digit Span | Working Memory | 3-18 | 2-4; 5-8; 9-12; 13-18 | 2PL if n>= 150 else z-scores | IRT handles or mean interpolation | One composite score; 64 items |
+| Triangles | Spatial Reasoning | 3-18 | 2-4; 5-6; 7-9; 10-13; 14-19; | 2PL if n>= 150 (children 2-6) or GRM & 2PL if n>= 200 (children 7-18) else z-scores | IRT handles or mean interpolation | One composite score; 27 items; scored differently depending on age |
+| Letter and Digit Span | Working Memory | 3-18 | 2-4; 5-6; 7-9; 10-13; 14-19 | 2PL if n>= 150 else z-scores | IRT handles or mean interpolation | One composite score; 64 items |
 
 ## Age Grouping Justification
 
@@ -95,10 +95,22 @@ Additionally, the age effect is very steep between 2-9 years, with the mean incr
 
 
 ## Triangles
-Triangles was very tricky to score and the scoring changes drastically if the child is 7 years or older. For children younger than 7, there is no influence of time in their scores. Thus, if they get an item correctly they will always receive a score of 1 and if they get an item incorrectly then they will receive a score of 0 (this was manually checked to be true). For children older than 7, code was written to score items 11-16, 17-22, and 23-27 differently from the younger kids and differently from each other. All of these items have a max tine threshold that if exceeded will automatically get that item a score of 0. For items 17-22, there is an opportunity to win a bonus point if responded to correctly and under a specific time threshold. For items 23-27, there is an opportunity to win up to two bonus points if responded to correctly and under specific time thresholds. 
+Triangles was very tricky to score and the scoring changes drastically if the child is 7 years or older. For children younger than 7, there is no influence of time in their scores. Thus, if they get an item correct they will always receive a score of 1 and if they get an item incorrect then they will receive a score of 0 (this was manually checked to be true). For children older than 7, code was written to score items 11-16, 17-22, and 23-27 differently from the younger kids and differently from each other. All of these items have a **max time threshold** that if exceeded will automatically get that item a score of 0. For items 17-22, there is an opportunity to win a bonus point if responded to correctly and under a specific time threshold. For items 23-27, there is an opportunity to win up to two bonus points if responded to correctly and under specific time thresholds. 
 
-Because of this 
+Because of this, there cannot be age groups where 6 year olds or younger are grouped with anyone older and vice versa. This also means that different IRT models will be used depending on the age groups, with the younger children data only being score with 2PL (if they meet the required sample size) since all of their scores are 0's and 1's. For the older kids, items could have the scores 0, 1, 2 & 3, thus GRM will be used in combination with 2PL for the items that are strictly 0's and 1's (items 1-16). 
 
+Below is a visualization of mean performance for each age group. It looks like the younger groups will go through z-score performance but most of the older children have enough data to use IRT techniques. The age groups chosen were done so based on how similar mean performance was within these groups. 
 
+| Triangles Scores Across Age | Triangles Sample Size by Age |
+|-----------------------------|------------------------------|
+| <img width="663" alt="Screenshot 2025-05-12 at 8 59 07 PM" src="https://github.com/user-attachments/assets/4f8abfbb-7686-44ce-97f0-664a65e149fb" /> |  <img width="493" alt="Screenshot 2025-05-12 at 8 59 51 PM" src="https://github.com/user-attachments/assets/2bc0eb02-cb57-45aa-be69-03a2bbd84204" /> |
 
+## Letter and Digit Span
+This task is a measure of **short term and working memory**. The scores below represent the sum of items performed correctly for forward and backward questions- thus the performance represents both short term and working memory. Items are scored as 0's if performed incorrectly and 1's if scored correctly. Thus, for this data if the sample size is met we will use 2PL for scoring. 
+
+We can see in the graph below a clear effect of Age, where as children get older performance on the task improves. There are also some clear spikes were performance improves pretty quickly, for example between age 6 & 7, 8 & 9, and a slight one from 12 to 13, thus we will use those spikes to justify creating boundaries for age grouping. 
+
+| Letter and Digit Scores Across Age | Letter and Digit Sample Size by Age |
+|------------------------------------|-------------------------------------|
+| <img width="610" alt="Screenshot 2025-05-12 at 9 12 40 PM" src="https://github.com/user-attachments/assets/489b7a93-a50b-4efe-a0e1-92720c87a185" /> |  <img width="376" alt="Screenshot 2025-05-12 at 9 19 31 PM" src="https://github.com/user-attachments/assets/eca7228b-f1e2-4194-9df8-6e75e07028b0" /> |
 
