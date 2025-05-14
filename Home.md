@@ -120,7 +120,7 @@ This section covers all of the scripts used to get through the screening scoring
 
 # Psychometric Properties of Assessments
 Many of these pages will directly relate to the creation of the parent reports
-- Background information on the PSC-17 and the CFA techniques used: [KBB Background Information on PSC-17 CFA]()
+- Background information on the PSC-17 and the CFA techniques used: [KBB Background Information on PSC-17 CFA](https://github.com/LeoLedesma237/KBB/wiki/KBB-Background-Information-on-PSC%E2%80%9017-CFA)
 - Categorical CFA of the PSC data: [KBB categorical CFA of PSC](https://github.com/LeoLedesma237/KBB/wiki/KBB-categorical-CFA-of-PSC)
 
 # Analyses
