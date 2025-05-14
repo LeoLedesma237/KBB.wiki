@@ -23,4 +23,3 @@ Liu, J., Guo, S., Gao, R., & DiStefano, C. (2020). Investigating school children
 
 Liu, J., Burgess, Y., DiStefano, C., Pan, F., & Jiang, N. (2020). Validating the pediatric symptoms checklist–17 in the preschool environment. Journal of Psychoeducational Assessment, 38(4), 460-474.
 
-
