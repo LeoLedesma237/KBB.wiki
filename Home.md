@@ -117,6 +117,7 @@ This section covers all of the scripts used to get through the screening scoring
 
 - This is a guide for how the parent reports are constructed: [KBB Parent Reports Outlined](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Parent-Reports-Outlined)
 - Pipeline for scoring tasks listed in the parent report: [KBB Assessment Scoring Pipeline and Justification](https://github.com/LeoLedesma237/KBB/wiki/KBB-Assessment-Scoring-Pipeline-and-Justification)
+- Using IRT to produce theta values for the pediatric symptom checklist: [KBB Using IRT to Score the PSC-35](https://github.com/LeoLedesma237/KBB/wiki/KBB-Using-IRT-to-Score-the-PSC%E2%80%9035)
 
 # Psychometric Properties of Assessments
 Many of these pages will directly relate to the creation of the parent reports
