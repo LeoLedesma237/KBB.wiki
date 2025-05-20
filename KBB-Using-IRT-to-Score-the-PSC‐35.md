@@ -21,6 +21,9 @@ This test was designed to measure psycho-social problems but it also includes it
 Overall the questions above represent negative behaviors. The responses represent the frequency of that negative behavior. Therefore, general and specific scores represent how much difficulty a child has regulating their emotions.
 
 ## Our data
+
+The following script is available in: `C:\Users\lledesma.TIMES\Documents\GitHub\KBB\Scoring\identifying_best_IRT_model`
+
 ```
 rbind(
   mutate(pivot_longer(Attention, cols= PSC_4:PSC_14), scale = "Attention"),
@@ -56,13 +59,11 @@ To test whether this model is the best model, we will compare its fit indices to
 
 ## Fitting the models
 Here is some R code that was used to fit both models on cleaned PSC-35 data. Again, the 5 additional items will not be used in the creation of these models.
-```
-# Load in package to do IRT analyses
-library(mirt)
 
+```
 # Define the unidimensional and bi-factor models
 model_uni <- 'F = 1-35'
-model <- '
+model_bi <- '
   General = 1-35
   Attention = 1-5
   Internalizing = 6-10
@@ -71,14 +72,14 @@ model <- '
 
 # Fit unidimensional GRM and bifactor GRM with QMCEM method (speeds up the process)
 fit_uni <- mirt(dat, model_uni, itemtype = 'graded', SE = TRUE)
-fit_bifactor <- mirt(dat, model, itemtype = 'graded', SE = TRUE, method = 'QMCEM', QMC = TRUE, QMC.points = 1000)
+fit_bi <- mirt(dat, model_bi, itemtype = 'graded', SE = TRUE, method = 'QMCEM', QMC = TRUE, QMC.points = 1000)
 
 # Compare model fit
 m2_stats_uni <- M2(fit_uni)
 print(round(m2_stats_uni,3))
-m2_stats <- M2(fit_bifactor, QMC= TRUE)
+m2_stats <- M2(fit_bi, QMC= TRUE)
 print(round(m2_stats,3))
-mirt::anova(fit_uni, fit_bifactor)
+mirt::anova(fit_uni, fit_bi)
 ```
 
 | Model Comparison |
@@ -88,33 +89,32 @@ mirt::anova(fit_uni, fit_bifactor)
 **Bi-Factor is the better model**: We see that by comparing fit statistics and also running the `anova()` function, that overall the bi-factor model is the better fitting model- thus that is what we will be using. 
 
 ## Inspecting Items of the Bi-Factor Model
-We can now inspect each individual items of the bi-factor model to identify if any items produce misfit, aka do not respond in a good way. We can do this with the functions `itemfit()` and `coef`. For the output of the first function, we are interested in the p-values, which correspond to a null hypothesis of a good fitting item. Therefore, if items are producing p-values less than 0.05 then that can be problematic. For the second function, it produces the unstandardized factor loadings for each item, similar to a hierarhical categorical CFA- and it provides the theta thresholds representing item response difficulty. We can also use code to change the unstandardized factor loadings into standardized factor loadings- making interpretation much easier plus that can also be used to calculate r^2 for each item!
+We can now inspect each individual items of the bi-factor model to identify if any items produce misfit, aka do not respond in a good way. We can do this with the functions `itemfit()`, `coef()`, and `summary()`. For the output of the first function, we are interested in the p-values, which correspond to a null hypothesis of a good fitting item. Therefore, if items are producing p-values less than 0.05 then that can be problematic. For the second function, it produces the unstandardized factor loadings for each item, similar to a hierarhical categorical CFA, but they do not take into account the correlations between scales, so we will ignore them. What we are really from the output are the theta thresholds representing item response difficulty at 50%. Lastly, we can use the summary() function to obtain the correct standardized factor loadings and h^2 which in this contexts functions as r^2. 
 
 ```
 # Item performance
-itemfit_stats <- itemfit(fit_bifactor, QMC = TRUE)
-coef(fit_bifactor, simplify = TRUE)
+itemfit_stats <- itemfit(fit_bi, QMC = TRUE)
 
-# Visualize factor loadings
-item_params <- coef(fit_bifactor, simplify = TRUE)$items
+# Visualize the difficulty thresholds
+item_params <- coef(fit_bi, simplify = TRUE)$items
+difficulty_thresholds <- data.frame(item_params[,c("d1", "d2")])
+mutate(difficulty_thresholds, diff = d2 - d1) %>% round(2)
 
-# Standardized loadings: a / sqrt(1 + Sigma a^2)
-factors_only <- data.frame(item_params[,c("a1", "a2", "a3", "a4")])
-den <- transmute(factors_only, denominator = sqrt(1 + a1^2 + a2^2 + a3^2 + a4^2))
-factor_loadings <- sweep(factors_only, 1, den$denominator, "/")
-factor_loadings$r2 <- rowSums(factor_loadings^2) 
-round(factor_loadings, 3)
+# Standardized Factor loadings and h2
+fit_bi_sum <- summary(fit_bi)
+cbind(fit_bi_sum$rotF, fit_bi_sum$h2) %>% round(2)
 ```
 
-| Item Fit | Unstandardized Factor Loadings | Standardized Factor Loadings + R^2 |
-|----------|--------------------------------|------------------------------------|
-| ![Screenshot 2025-05-19 at 8 34 10 PM](https://github.com/user-attachments/assets/f52f3759-64a4-489c-991b-8b3ad08ae0bc) | ![Screenshot 2025-05-19 at 8 34 57 PM](https://github.com/user-attachments/assets/348fd8e8-0c7f-4cd9-8acf-64f5fb7cf3b7) | ![Screenshot 2025-05-19 at 8 35 25 PM](https://github.com/user-attachments/assets/f25d8f13-9cd7-4171-935a-81921619e7d6) |
+| Item Fit | Difficulty Thresholds | Correct Standardized Factor Loadings and h^2 |
+|----------|-----------------------|----------------------------------------------|
+| ![Screenshot 2025-05-19 at 8 34 10 PM](https://github.com/user-attachments/assets/f52f3759-64a4-489c-991b-8b3ad08ae0bc) | <img width="220" alt="Screenshot 2025-05-20 at 2 18 25 AM" src="https://github.com/user-attachments/assets/d6d73134-58fa-4a4b-b714-315dc03fd337" />| <img width="466" alt="Screenshot 2025-05-20 at 2 21 59 AM" src="https://github.com/user-attachments/assets/2c58a04a-7302-49e2-bcab-3e6838e24d43" /> |
 
-**Takeaway**: There are three different ways above that we can use to identify poorly fitting items, this is inspecting the p-values associated with how well the item fits the data, the thresholds representing item difficulty, and the r^2 of each item.
+
+**Takeaway**: There are three different ways above that we can use to identify poorly fitting items, this is inspecting the p-values associated with how well the item fits the data, the thresholds representing item difficulty, and the h^2 of each item.
 - Item fit: Items **PSC_7** and **PSC_18** have significant p-values, indicating poor fit.
 - Difficulty thresholds: Each item seems to have a decent distance between their theta thresholds and all d2's are smaller than d1's as expected.
-- r^2: Items **PSC_20** and **PSC_PSC_23** have ridiculously low r^2, with the former at 0.01 and the latter at 0.05- this indicates that nearly none of their variance are being explained by the model.
+- h^2: Items **PSC_20** and **PSC_PSC_23** have ridiculously low h^2, with the former at 0 and the latter at 0.02- this indicates that nearly none of their variance are being explained by the model.
 
-**Conclusion**: Three items should be removed: **PSC_18**, **PSC_20**, **PSC_23**. Since **PSC_7** had a pretty large r^2 (.885), maybe we should keep it.
+**Conclusion**: Three items should be removed: **PSC_18**, **PSC_20**, **PSC_23**. Since **PSC_7** had a decent h^2 (.73), maybe we should keep it.
 
 
