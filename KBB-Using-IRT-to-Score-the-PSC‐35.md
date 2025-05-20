@@ -117,4 +117,32 @@ cbind(fit_bi_sum$rotF, fit_bi_sum$h2) %>% round(2)
 
 **Conclusion**: Three items should be removed: **PSC_18**, **PSC_20**, **PSC_23**. Since **PSC_7** had a decent h^2 (.73), maybe we should keep it.
 
+## Creating the final model
+We can now use the knowledge from above to create the final model for this dataset. The model specification will essentially be the same, a multidimensional bi-factor model, except with the removal of 3 items.
+
+```
+final_model <- '
+  General = 1-32
+  Attention = 1-5
+  Internalizing = 6-10
+  Externalizing = 11-17
+'
+
+# Fit the final bifactor GRM with QMCEM method (Increase iterations to 5000)
+fit_final_bi <- mirt(dat2, final_model, itemtype = 'graded', SE = TRUE, method = 'QMCEM', 
+                           QMC = TRUE, QMC.points = 2000, technical = list(NCYCLES = 5000))
+
+# Compare the model fit indices
+print(round(m2_stats,3))
+m2_final_stats <- M2(fit_final_bi, QMC= TRUE)
+print(round(m2_final_stats,3))
+```
+| Bi-factor vs Final Model (Bi-factor) |
+|--------------------------------------|
+| <img width="490" alt="Screenshot 2025-05-20 at 2 25 44 AM" src="https://github.com/user-attachments/assets/b1c017bf-5021-4d4d-8026-2eeabd2dc0d5" /> |
+
+We see that the removal of these items did produce a model with better fit indices than the former. 
+
+
+
 
