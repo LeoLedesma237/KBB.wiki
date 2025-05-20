@@ -88,3 +88,33 @@ mirt::anova(fit_uni, fit_bifactor)
 **Bi-Factor is the better model**: We see that by comparing fit statistics and also running the `anova()` function, that overall the bi-factor model is the better fitting model- thus that is what we will be using. 
 
 ## Inspecting Items of the Bi-Factor Model
+We can now inspect each individual items of the bi-factor model to identify if any items produce misfit, aka do not respond in a good way. We can do this with the functions `itemfit()` and `coef`. For the output of the first function, we are interested in the p-values, which correspond to a null hypothesis of a good fitting item. Therefore, if items are producing p-values less than 0.05 then that can be problematic. For the second function, it produces the unstandardized factor loadings for each item, similar to a hierarhical categorical CFA- and it provides the theta thresholds representing item response difficulty. We can also use code to change the unstandardized factor loadings into standardized factor loadings- making interpretation much easier plus that can also be used to calculate r^2 for each item!
+
+```
+# Item performance
+itemfit_stats <- itemfit(fit_bifactor, QMC = TRUE)
+coef(fit_bifactor, simplify = TRUE)
+
+# Visualize factor loadings
+item_params <- coef(fit_bifactor, simplify = TRUE)$items
+
+# Standardized loadings: a / sqrt(1 + Sigma a^2)
+factors_only <- data.frame(item_params[,c("a1", "a2", "a3", "a4")])
+den <- transmute(factors_only, denominator = sqrt(1 + a1^2 + a2^2 + a3^2 + a4^2))
+factor_loadings <- sweep(factors_only, 1, den$denominator, "/")
+factor_loadings$r2 <- rowSums(factor_loadings^2) 
+round(factor_loadings, 3)
+```
+
+| Item Fit | Unstandardized Factor Loadings | Standardized Factor Loadings + R^2 |
+|----------|--------------------------------|------------------------------------|
+| ![Screenshot 2025-05-19 at 8 34 10 PM](https://github.com/user-attachments/assets/f52f3759-64a4-489c-991b-8b3ad08ae0bc) | ![Screenshot 2025-05-19 at 8 34 57 PM](https://github.com/user-attachments/assets/348fd8e8-0c7f-4cd9-8acf-64f5fb7cf3b7) | ![Screenshot 2025-05-19 at 8 35 25 PM](https://github.com/user-attachments/assets/f25d8f13-9cd7-4171-935a-81921619e7d6) |
+
+**Takeaway**: There are three different ways above that we can use to identify poorly fitting items, this is inspecting the p-values associated with how well the item fits the data, the thresholds representing item difficulty, and the r^2 of each item.
+- Item fit: Items **PSC_7** and **PSC_18** have significant p-values, indicating poor fit.
+- Difficulty thresholds: Each item seems to have a decent distance between their theta thresholds and all d2's are smaller than d1's as expected.
+- r^2: Items **PSC_20** and **PSC_PSC_23** have ridiculously low r^2, with the former at 0.01 and the latter at 0.05- this indicates that nearly none of their variance are being explained by the model.
+
+**Conclusion**: Three items should be removed: **PSC_18**, **PSC_20**, **PSC_23**. Since **PSC_7** had a pretty large r^2 (.885), maybe we should keep it.
+
+
