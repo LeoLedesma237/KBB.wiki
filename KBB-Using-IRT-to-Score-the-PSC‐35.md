@@ -143,6 +143,17 @@ print(round(m2_final_stats,3))
 
 We see that the removal of these items did produce a model with better fit indices than the former. 
 
+## Final Bi-Factor Model Item Fit
+Below we are running the same code for item that we used prior.
 
+| Item Fit | Difficulty Thresholds | Correct Standardized Factor Loadings and h^2 |
+|----------|-----------------------|----------------------------------------------|
+|<img width="352" alt="Screenshot 2025-05-20 at 2 39 32 PM" src="https://github.com/user-attachments/assets/e5983b06-31c6-4850-9c81-1175ad9f44c8" /> | <img width="212" alt="Screenshot 2025-05-20 at 2 40 08 PM" src="https://github.com/user-attachments/assets/4c0f8fc7-77ca-470a-aabc-61944328f7f1" /> | <img width="467" alt="Screenshot 2025-05-20 at 2 40 44 PM" src="https://github.com/user-attachments/assets/898f139e-75d4-42bf-aa6d-9646c8bf8916" /> |
 
+**Takeaway**: It is expected for new items to have some misfit after removing problematic ones and rerunning the model. This is because a new matrix had to be constructed, thus these analyses are starting over. Another important point is that an analysis is being done for each individual item, and there are 32 of them. Thus, what we see here could also just be type 1 errors. When looking at the other item fit metrics, **PSC_16** has a decent h^2 and overall fits well to its specific factor and the general factor.
+
+**Conclusion:** No items will be removed further:
+
+## Producing Theta Values
+Now that we have created a final model and have investigated it thoroughly, we can now use it to produce theta values. We can do this using this 
 
