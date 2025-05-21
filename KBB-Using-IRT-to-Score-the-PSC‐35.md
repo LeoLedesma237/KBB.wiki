@@ -155,5 +155,26 @@ Below we are running the same code for item that we used prior.
 **Conclusion:** No items will be removed further:
 
 ## Producing Theta Values
-Now that we have created a final model and have investigated it thoroughly, we can now use it to produce theta values. We can do this using this 
+Now that we have created a final model and have investigated it thoroughly, we can now use it to produce theta values. We can do this using this using the `fscores()` function on the final model of interest. This will produce theta values and we can also plot them to check their distribution.
+
+```
+# Extract theta scores for general factor (psychosocial dysfunction)
+thetas <- fscores(fit_final_bi, method = 'EAP', QMC = TRUE)
+theta_df <- data.frame(Observation = 1:nrow(dat), Theta = thetas)
+
+# Plot the theta distributions
+data.frame(thetas) %>%
+  pivot_longer(cols = c(General:Externalizing), names_to = "Construct", values_to = "Theta") %>%
+  ggplot(aes(x = Theta)) +
+  geom_histogram(bins = 30) +
+  facet_grid(~Construct) +
+  theme_classic()
+```
+
+| Theta Distribution |
+|--------------------|
+| ![Screenshot 2025-05-21 at 1 31 46 PM](https://github.com/user-attachments/assets/a1c06651-669d-4eda-8617-f604919cb55a) |
+
+According to AI, even though these distributions do not look normal, they are still good representations of theta values. A reason for the spike around zero is due to a) the EAP method of estimating theta and b) the fact that this made up most of the responses in the raw data. 
+
 
