@@ -284,4 +284,47 @@ h3 <- all_stand_df %>%
   h3
 ```
 
+| Distribution of Standardized Performance Scores Across Scoring Approaches |
+|---------------------------------------------------------------------------|
+| <img width="898" alt="Screenshot 2025-05-23 at 11 28 22 AM" src="https://github.com/user-attachments/assets/4d83b073-c8f4-4151-8d00-e695e02906f0" /> |
+
+Above we see something very interesting, and that is how the distribution of scores between z-scores and theta values look. For z-scores, we see that most performance is around zero or slightly below it- additionally the distribution is highly skewed to the right, indicating a fewer percentage of this sample has extreme scores while most do not. This pretty accurate captures the distribution of 0's, 1's, and 2's in our raw data. The theta values on the other hand look much more normally distributed and their range is much more even between -2 and 3. 
+
+```
+# scatter 1: z_scores vs theta_original
+p1 <- all_stand_df %>%
+  ggplot(aes(x = z_scores, y = theta_original)) +
+  geom_point() +
+  labs(x = "Z-scores", y = "Theta (original)") +
+  facet_grid(~name) +
+  geom_smooth() + 
+  theme_minimal()
+
+# scatter 2: z_scores vs theta_final
+p2 <- ggplot(all_stand_df, aes(x = z_scores, y = theta_final)) +
+  geom_point() +
+  labs(x = "Z-scores", y = "Theta (final)") +
+  facet_grid(~name) +
+  geom_smooth() + 
+  theme_minimal()
+
+# scatter 3: theta_original vs theta_final
+p3 <- ggplot(all_stand_df, aes(x = theta_original, y = theta_final)) +
+  geom_point() +
+  labs(x = "Theta (original)", y = "Theta (final)") +
+  facet_grid(~name) +
+  geom_smooth() + 
+  theme_minimal()
+
+# combine
+(p1 | p2) /
+  p3
+```
+
+| Scatter Plots of Z-scores and Theta values |
+|--------------------------------------------|
+| <img width="991" alt="Screenshot 2025-05-23 at 11 32 24 AM" src="https://github.com/user-attachments/assets/72b71cd5-cca2-4f68-a991-0059b91173cb" /> |
+
+So now when we look at the relationship between the z-scores and the theta values, we do see a lot of variation in their relationship. However, when comparing theta values to each other, it looks almost like a perfect correlation. I think there are two main takeaways from this graph- the first is (assuming that the theta values better capture performance than z-scores, which seems reasonable) that theta values drastically improved how to capture performance compared to z-scores. The next is that the original and final model, while the latter being significantly better at fitting the data, both capture theta values almost the same way. Thus the removal of items is better in terms of creating a more accurate assessment but overall the model is pretty robust in producing these values.  
+
 
