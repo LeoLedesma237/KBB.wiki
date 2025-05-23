@@ -255,4 +255,33 @@ rbind(stand_fl_mirt, stand_fl_cfa) %>%
 |-----------------------------------------------------|
 | ![Screenshot 2025-05-22 at 11 34 28 PM](https://github.com/user-attachments/assets/1ae7d0d5-01c5-4168-acb3-2ea5fc99519f) |
 
+## Comparing Z-scores and Theta values
+Now we can investigate the exact impact that running these `mirt` models had on calculating standardized values of performance. What we can do is take the raw scores of items associated with their corresponding scales and all items that make up the assessment and average them. Once we have these averages for each subject, we can calculate z-scores using the `scale()` function. Then we can use the `fscores()` function to calculate the theta values for the original and final multivariate bi-factor models (they differ by 3 items).
+
+```
+# Print out histograms to get the distribution
+h1 <- all_stand_df %>%
+  ggplot(aes(x = z_scores)) +
+  geom_histogram() +
+  facet_grid(~name) +
+  theme_classic()
+
+h2 <- all_stand_df %>%
+  ggplot(aes(x = theta_original)) +
+  geom_histogram() +
+  facet_grid(~name) +
+  theme_classic()
+
+h3 <- all_stand_df %>%
+  ggplot(aes(x = theta_final)) +
+  geom_histogram() +
+  facet_grid(~name) +
+  theme_classic()
+
+
+# combine
+(h1 | h2) /
+  h3
+```
+
 
