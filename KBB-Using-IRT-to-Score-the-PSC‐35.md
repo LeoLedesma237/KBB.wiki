@@ -177,4 +177,82 @@ data.frame(thetas) %>%
 
 According to AI, even though these distributions do not look normal, they are still good representations of theta values. A reason for the spike around zero is due to a) the EAP method of estimating theta and b) the fact that this made up most of the responses in the raw data. 
 
+## Running a categorical CFA
+Now we want to test whether we can get the same standardized factor loadings using the categorical CFA approach. We hypothesize that we can! First we need to specify the model like we did below. 
+```
+bifactor_model <- '
+  # specific factors (fixed = 0; free = 17,)
+  A =~ NA*PSC_4 + PSC_7 + PSC_8 + PSC_9 + PSC_14
+  I =~ NA*PSC_11 + PSC_13 + PSC_19 + PSC_22 + PSC_27
+  E =~ NA*PSC_16 + PSC_29 + PSC_31 + PSC_32 + PSC_33 + PSC_34 + PSC_35
+
+  # general factor (fixed = 0; free = 32)
+  P  =~ NA*PSC_4 + PSC_7 + PSC_8 + PSC_9 + PSC_14 + PSC_11 + PSC_13 + PSC_19 + PSC_22 + PSC_27 + PSC_16 + PSC_29 + PSC_31 + PSC_32 + PSC_33 + PSC_34 + PSC_35 + PSC_1 + PSC_2 + PSC_3 + PSC_5 + PSC_6 + PSC_10 + PSC_12 + PSC_15 + PSC_17 + PSC_21 + PSC_24 + PSC_25 + PSC_26 + PSC_28 + PSC_30
+  
+  # fix variance of the specific factors (fixed = 3; free = 0)
+  A ~~ 1*A
+  I ~~ 1*I
+  E ~~ 1*E
+  
+  # fix the variance of the general factor (fixed = 1; free = 0)
+  P ~~ 1*P
+  
+  # fix the covariances of the factors to 0 (fixed = 6; free = 0)
+  A ~~ 0*I
+  A ~~ 0*E
+  E ~~ 0*I
+  
+  P ~~ 0*A
+  P ~~ 0*E
+  P ~~ 0*I
+  
+  # We will not specify residual variances because it will cause the model to fail
+'
+```
+
+Now we can run the model and print out the standardized factor loadings
+
+```
+# Fit the model
+bifactor_fit <- cfa(bifactor_model, data = dat2, estimator = "WLSMV", parameterization = "theta", ordered = names(dat2))
+standardizedSolution(bifactor_fit)
+```
+
+
+| `mirt` standardized factor loadings | categorical CFA factor loadings |
+|-------------------------------------|---------------------------------|
+|<img width="467" alt="Screenshot 2025-05-20 at 2 40 44 PM" src="https://github.com/user-attachments/assets/898f139e-75d4-42bf-aa6d-9646c8bf8916" /> | ![Screenshot 2025-05-22 at 10 49 46 PM](https://github.com/user-attachments/assets/937f249e-d278-455f-a4a2-1973841b3158) |
+
+We see that overall the produced standardized factor loadings between the models are very similar but **not** identical. This is due to the following reasons:
+- **Link function**: the GRM from mirt uses a logistic link function that models the cumulative probability of the response categories while the CFA in lavaan uses a probit link, which is the default for categorical data.
+- **Estimation method**: the GRM model uses the quasi-Monte Carlo expectation-maximization (QMCEM), which is like a full-information maximum likelihood approach, while the CFA uses WLSMV, an information estimator that relies on polychoric correlations and thresholds. 
+
+```
+stand_fl_mirt$model <- "mirt"
+stand_fl_mirt <- rename(stand_fl_mirt, r2 = h2)
+stand_fl_cfa$model <- "cfa"
+
+
+rbind(stand_fl_mirt, stand_fl_cfa) %>%
+  mutate(items = rep(row.names(stand_fl_mirt), 2)) %>%
+  pivot_longer(cols = c(General, Attention, Internalizing, Externalizing, r2),
+               names_to = "cat",
+               values_to = "value") %>%
+  pivot_wider(names_from = model,
+              values_from = value,
+              names_glue = "{model}") %>%
+  select(items, cat, mirt, cfa) %>%
+  mutate(mirt = round(mirt, 2),
+         cfa = round(cfa, 2)) %>%
+  ggplot(aes(x = mirt, y = cfa)) +
+  geom_point() +
+  facet_grid(~cat, scale = "free_x") +
+  geom_smooth(method = "lm", se = F) +
+  theme_classic() +
+  labs(title = "Comparing standardized factor loadings and r2 between\n multidimensional IRT GRM and categorical CFA")
+```
+| Plotted Standardized Factor Loadings Between Models |
+|-----------------------------------------------------|
+| ![Screenshot 2025-05-22 at 11 34 28 PM](https://github.com/user-attachments/assets/1ae7d0d5-01c5-4168-acb3-2ea5fc99519f) |
+
 
