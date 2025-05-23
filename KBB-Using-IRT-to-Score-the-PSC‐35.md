@@ -327,4 +327,5 @@ p3 <- ggplot(all_stand_df, aes(x = theta_original, y = theta_final)) +
 
 So now when we look at the relationship between the z-scores and the theta values, we do see a lot of variation in their relationship. However, when comparing theta values to each other, it looks almost like a perfect correlation. I think there are two main takeaways from this graph- the first is (assuming that the theta values better capture performance than z-scores, which seems reasonable) that theta values drastically improved how to capture performance compared to z-scores. The next is that the original and final model, while the latter being significantly better at fitting the data, both capture theta values almost the same way. Thus the removal of items is better in terms of creating a more accurate assessment but overall the model is pretty robust in producing these values.  
 
-
+## Conclusion
+The final bi-factor multidimensional IRT model will be used in a separate R script to score the PSC-35 in our KBB study.
