@@ -5,16 +5,17 @@ This wikipage will outline the several power analyses implemented on models test
 2. The translated Vineland Adaptive Behavior Scales, Second Edition (Vineland-II)
 3. Letter and Digit Span (LDS)
 4. Pattern Reasoning (PR)
-5. Triangles
-6. BRIEF-2 Parent Form
+5. Triangles (TR)
+6. BRIEF-2 Parent Form (BRP)
  
+
 # The Zambian Achievement Test (ZAT)
 
 | Effect of DD on ZAT Composite Scores | Effect of DD on ZAT 4 Subtests | # of Households with Varying # of Children |
 |--------------------------------------|--------------------------------|--------------------------------------------|
 | <img width="709" alt="Screenshot 2025-05-31 at 5 22 42 AM" src="https://github.com/user-attachments/assets/f1060e6e-b5f7-40f1-a9fa-f7520e1e8922" /> | <img width="709" alt="Screenshot 2025-05-31 at 5 22 58 AM" src="https://github.com/user-attachments/assets/d1e0fac8-ce36-4320-bd0b-f1c80dd9cdbf" /> |  <img width="709" alt="Screenshot 2025-05-31 at 5 23 28 AM" src="https://github.com/user-attachments/assets/b7253af8-40f5-416a-b702-2c9e8aa2aa11" /> |
 
-- There are [x] children with ZAT data from [x] households
+- There are 663 children with ZAT data from 356 households
 - It appears that children with DD may have a lower mean ZAT composite score than nonDD
 - The effect of DD on the composite score may be due to performance differences on P and RR
 - Since only children between 7-18 are eligible for this assessment, there are more than 100 households that only have 1 child. This is important since this will weaken our power.
@@ -34,7 +35,7 @@ This wikipage will outline the several power analyses implemented on models test
 - Looking at the table, we will need around ~ 430 households or ~ 800 children to have 80% power
 - The plot shows around 420-430 households the fixed effect will have 80% power
 
-**Conclusion**: We will need [x] children from [x] households to have 80% power for DD
+**Conclusion**: We will need 148 children from 74 households to have 80% power for DD
 
 # Vineland-II
 
@@ -42,17 +43,17 @@ This wikipage will outline the several power analyses implemented on models test
 |----------------------------------------------|-------------------------------------|--------------------------------------------|
 | <img width="692" alt="Screenshot 2025-05-31 at 5 59 20 AM" src="https://github.com/user-attachments/assets/22a8af22-1abf-4b36-84f5-c5e5467e0be4" /> | <img width="692" alt="Screenshot 2025-05-31 at 5 59 49 AM" src="https://github.com/user-attachments/assets/2caaa382-8026-45fb-a697-6b2d72a78ec6" /> | <img width="692" alt="Screenshot 2025-05-31 at 6 00 12 AM" src="https://github.com/user-attachments/assets/19d03444-f030-41d7-ab9b-4f7055ff97ab" /> |
 
-- There are [x] children with Vineland-II data from [x] households
+- There are 815 children with Vineland-II data from 360 households
 - It appears that children with DD and noDD have similar Vineland composite scores
 - Maybe there is an effect of DD for the Daily Living Skills subtests but unlikely
 - Since children between 3-18 are eligible for this assessment, the great majority of households have 2 or 4 children as expected.
 
 | Model with Covariates Output | Unadjusted Effect Size of DD | DD Fixed Effect Power |
 |------------------------------|------------------------------|-----------------------|
-| <img width="624" alt="Screenshot 2025-05-31 at 6 04 44 AM" src="https://github.com/user-attachments/assets/17009509-d14a-48dd-84ea-eec9793ee631" /> |  |  <img width="449" alt="Screenshot 2025-05-31 at 6 05 17 AM" src="https://github.com/user-attachments/assets/bec413b2-fd85-4e71-a8ea-dc6e3a1c205d" /> |
+| <img width="624" alt="Screenshot 2025-05-31 at 6 04 44 AM" src="https://github.com/user-attachments/assets/17009509-d14a-48dd-84ea-eec9793ee631" /> | <img width="259" alt="Screenshot 2025-05-31 at 7 36 17 AM" src="https://github.com/user-attachments/assets/f42a4e76-a69b-48b4-8e3d-49502d09d78d" /> |  <img width="449" alt="Screenshot 2025-05-31 at 6 05 17 AM" src="https://github.com/user-attachments/assets/bec413b2-fd85-4e71-a8ea-dc6e3a1c205d" /> |
 
 - DD status was significant and had a negative effect on performance (slope = -13.454)
-- The effect size of DD is very small (partial eta square = x)
+- The effect size of DD is very small (partial eta square = 0)
 - The current power for DD status is 18%
 
 | Simulated Sample Size and DD Effect Power | Simulated Sample Size and DD Effect Power Plot |
@@ -70,17 +71,17 @@ This wikipage will outline the several power analyses implemented on models test
 |--------------------------------------|--------------------------------|--------------------------------------------|
 | <img width="670" alt="Screenshot 2025-05-31 at 6 18 05 AM" src="https://github.com/user-attachments/assets/0dbfa0f8-b599-42b3-8e39-1497cac0df82" /> | <img width="697" alt="Screenshot 2025-05-31 at 6 18 26 AM" src="https://github.com/user-attachments/assets/bcc0ebdc-6e00-4b44-b23f-8ecd4ea02a4c" /> |  <img width="697" alt="Screenshot 2025-05-31 at 6 18 41 AM" src="https://github.com/user-attachments/assets/93189cc5-412a-48b4-8c08-96a2275fb91f" /> |
 
-- There are [x] children with LDS data from [x] households
+- There are 846 children with LDS data from 370 households
 - It appears that children with DD and noDD have similar LDS composite scores
 - There seems to be no effect of DD on any of the LDS subtests
 - Since children between 3-18 are eligible for this assessment, the great majority of households have 2 or 4 children as expected.
 
 | Model with Covariates Output | Unadjusted Effect Size of DD | DD Fixed Effect Power |
 |------------------------------|------------------------------|-----------------------|
-| <img width="610" alt="Screenshot 2025-05-31 at 6 22 43 AM" src="https://github.com/user-attachments/assets/715a466b-54ba-46ba-986c-3232e87d67b4" /> |   | <img width="393" alt="Screenshot 2025-05-31 at 6 23 26 AM" src="https://github.com/user-attachments/assets/860be958-4fb6-4515-948c-c42169acf578" /> |
+| <img width="610" alt="Screenshot 2025-05-31 at 6 22 43 AM" src="https://github.com/user-attachments/assets/715a466b-54ba-46ba-986c-3232e87d67b4" /> | <img width="259" alt="Screenshot 2025-05-31 at 7 37 43 AM" src="https://github.com/user-attachments/assets/6262febf-8954-46c0-b58c-9e81b618b256" /> | <img width="393" alt="Screenshot 2025-05-31 at 6 23 26 AM" src="https://github.com/user-attachments/assets/860be958-4fb6-4515-948c-c42169acf578" /> |
 
 - DD status was significant and had a negative effect on performance (slope = -1.2505)
-- The effect size of DD is very small (partial eta square = x)
+- The effect size of DD is very small (partial eta square = 0)
 - The current power for DD status is 13%
 
 | Simulated Sample Size and DD Effect Power | Simulated Sample Size and DD Effect Power Plot |
@@ -93,3 +94,86 @@ This wikipage will outline the several power analyses implemented on models test
 **Conclusion**: Realistically we will not be able to collect a sample size large enough to have 80% power
 
 # Pattern Reasoning (PR)
+
+| Effect of DD on PR Composite Scores | # of Households with Varying # of Children |
+|-------------------------------------|--------------------------------------------|
+| <img width="687" alt="Screenshot 2025-05-31 at 7 08 41 AM" src="https://github.com/user-attachments/assets/404ccaf8-71ac-4a40-a670-e10116056d4d" />| <img width="687" alt="Screenshot 2025-05-31 at 7 09 34 AM" src="https://github.com/user-attachments/assets/b8ad0986-d45e-4436-9532-82cef1e4d54c" /> |
+
+- There are 770 children with PR data from 368 households
+- It appears that children with DD and noDD have similar pattern reasoning performance scores
+- Since only children between 7-18 are eligible for this assessment, there are about 70 households that only have 1 child. This is important since this will weaken our power.
+
+
+| Model with Covariates Output | Unadjusted Effect Size of DD | DD Fixed Effect Power |
+|------------------------------|------------------------------|-----------------------|
+| <img width="584" alt="Screenshot 2025-05-31 at 7 11 31 AM" src="https://github.com/user-attachments/assets/0a834abc-b611-4ea2-9611-a3e51d95442f" />|  <img width="258" alt="Screenshot 2025-05-31 at 7 39 01 AM" src="https://github.com/user-attachments/assets/ebff3ee9-61f6-4439-b134-b01ba855d0d8" /> | <img width="397" alt="Screenshot 2025-05-31 at 7 12 02 AM" src="https://github.com/user-attachments/assets/036bedf1-ab94-42b3-ad7c-e395eca67bd5" /> |
+
+- DD status was significant and had a negative effect on performance (slope = -1.3803)
+- The effect size of DD is very small (partial eta square = 0)
+- The current power for DD status is 11%
+
+| Simulated Sample Size and DD Effect Power | Simulated Sample Size and DD Effect Power Plot |
+|-------------------------------------------|------------------------------------------------|
+| <img width="365" alt="Screenshot 2025-05-31 at 7 13 13 AM" src="https://github.com/user-attachments/assets/96660ba5-60a2-4534-a1ab-375f34864482" /> | <img width="669" alt="Screenshot 2025-05-31 at 7 13 33 AM" src="https://github.com/user-attachments/assets/47da843f-0346-4015-b126-b6eafd712dc2" /> |
+
+- Looking at the table, having data from 500 households or 1,048 children still puts us nowhere near 80%
+- The plot shows power seems to plateau around 10%
+
+**Conclusion**: Realistically we will not be able to collect a sample size large enough to have 80% power
+
+# Triangles (TR)
+
+| Effect of DD on TR Composite Scores | # of Households with Varying # of Children |
+|-------------------------------------|--------------------------------------------|
+| <img width="669" alt="Screenshot 2025-05-31 at 7 15 50 AM" src="https://github.com/user-attachments/assets/8d0aa1cb-df8a-4c3b-969e-302c72cc537b" /> | <img width="693" alt="Screenshot 2025-05-31 at 7 17 18 AM" src="https://github.com/user-attachments/assets/0d9c5216-803a-4d0c-b587-4cac3d037220" />|
+
+
+- There are 774 children with TR data from 368 households
+- It appears that children with DD and noDD have similar triangles performance scores
+- Children between the ages of 3-18 are eligible to do this task- thus it is a bit odd that we have around 50 households with only one child that gave data.
+
+
+| Model with Covariates Output | Unadjusted Effect Size of DD | DD Fixed Effect Power |
+|------------------------------|------------------------------|-----------------------|
+| <img width="586" alt="Screenshot 2025-05-31 at 7 19 12 AM" src="https://github.com/user-attachments/assets/13aeabff-aade-4070-9d7f-3a028d9b46aa" />| <img width="258" alt="Screenshot 2025-05-31 at 7 39 52 AM" src="https://github.com/user-attachments/assets/602f8f57-8033-44fc-bcb5-4602e67291c8" /> | <img width="394" alt="Screenshot 2025-05-31 at 7 19 36 AM" src="https://github.com/user-attachments/assets/c41d3c0d-090d-42d9-a0ab-85fe4a7f48c1" />|
+
+- DD status was significant and had a negative effect on performance (slope = -0.7053)
+- The effect size of DD is very small (partial eta square = 0)
+- The current power for DD status is 30%
+
+| Simulated Sample Size and DD Effect Power | Simulated Sample Size and DD Effect Power Plot |
+|-------------------------------------------|------------------------------------------------|
+| <img width="356" alt="Screenshot 2025-05-31 at 7 20 40 AM" src="https://github.com/user-attachments/assets/cbb8c86b-4553-4b00-8a71-6cde38b24688" /> | <img width="666" alt="Screenshot 2025-05-31 at 7 21 08 AM" src="https://github.com/user-attachments/assets/f56865ea-22ad-4949-98d8-3d7ec7f9bb06" /> |
+
+- Looking at the table, having data from 500 households or 1,080 children still puts us nowhere near 80%
+- The plot shows power seems to plateau around 40%
+
+**Conclusion**: Realistically we will not be able to collect a sample size large enough to have 80% power
+
+# BRIEF2 Parent Form (BRP)
+
+| Effect of DD on BRP Composite Score | Effect of DD on BRP 9 Scales | # of Households with Varying # of Children |
+|-------------------------------------|------------------------------|--------------------------------------------|
+| <img width="679" alt="Screenshot 2025-05-31 at 7 27 10 AM" src="https://github.com/user-attachments/assets/c3375c8e-17bd-4c74-a0de-8b6b84247f1e" /> | <img width="720" alt="Screenshot 2025-05-31 at 7 27 27 AM" src="https://github.com/user-attachments/assets/aab64ec4-9892-46ce-8c2c-8650bb04b957" /> | <img width="720" alt="Screenshot 2025-05-31 at 7 27 58 AM" src="https://github.com/user-attachments/assets/41ed274a-cf64-4194-aa08-3baa6aa2bb01" /> |
+
+- There are 787 children with ZAT data from 369 households
+- It appears that children with DD may have higher BRIEF2 composite scores than nonDD
+- The effect of DD on the composite score may be due to performance differences on Emotional Control, Shift, Task Monitor, and Working Memory.
+- Since only children between 5-18 are eligible for this assessment, there are around 70 households that only have 1 child. This is important since this will weaken our power.
+
+| Model with Covariates Output | Unadjusted Effect Size of DD | DD Fixed Effect Power |
+|------------------------------|------------------------------|-----------------------|
+| <img width="571" alt="Screenshot 2025-05-31 at 7 31 08 AM" src="https://github.com/user-attachments/assets/72b8979e-f2c3-4a56-94f6-7f4578f62f2e" />| <img width="258" alt="Screenshot 2025-05-31 at 7 40 49 AM" src="https://github.com/user-attachments/assets/d42f3c6e-cd9f-4eb1-b3ec-75995d7ac351" /> |  <img width="402" alt="Screenshot 2025-05-31 at 7 31 38 AM" src="https://github.com/user-attachments/assets/ff28c87c-0e5c-4aba-8738-dd8a0527932f" />|
+
+- DD status was significant and led to more problems being reported (slope = 5.3636)
+- The effect size of DD is very small (partial eta square = 4)
+- The current power for DD status is 99%
+
+| Simulated Sample Size and DD Effect Power | Simulated Sample Size and DD Effect Power Plot |
+|-------------------------------------------|------------------------------------------------|
+| <img width="377" alt="Screenshot 2025-05-31 at 7 33 05 AM" src="https://github.com/user-attachments/assets/2535da1f-fd99-4cef-bda9-6b620e09d46e" /> | <img width="676" alt="Screenshot 2025-05-31 at 7 33 24 AM" src="https://github.com/user-attachments/assets/ae8a7628-975f-4e42-a7cb-8ec4a5ef237a" /> |
+
+- Looking at the table, already surpassed the number of children needed to have 80% power
+- The plot shows we are already in the high 90's for power
+
+**Conclusion**: We have all the power we need, maybe we do not need to collect any more data for this assessment.
