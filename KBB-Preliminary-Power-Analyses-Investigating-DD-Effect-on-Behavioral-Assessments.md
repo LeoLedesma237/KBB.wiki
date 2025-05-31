@@ -11,7 +11,7 @@ This wikipage will outline the several power analyses implemented on models test
 
 # Overall Findings
 
-| Assessment | Children # | HOH # | DD Adjusted Slope | DD Adjusted Slope Sig  | DD Unadjusted Effect Size (Eta Sq) | DD Power | Children # for 80% Power (Cap at 1000 children) | Takeaway|
+| Assessment | Current Children # | Current HOH # | DD Adjusted Slope | DD Adjusted Slope Sig  | DD Unadjusted Effect Size (Eta Sq) | Current DD Power | Children # for 80% Power (Cap at 1000 children) | Takeaway|
 |-----|----|-----|-----|-----|----|---|----|----|
 | ZAT | 663 | 356 | -10.753 | Yes | 0.02 | 72% | 148 more children | Could be done in 5 months |
 | Vineland-II | 815 | 360 | -13.454 | Yes | ~0 | 18% | Unrealistic number | Doesn't matter, we will never get there |
