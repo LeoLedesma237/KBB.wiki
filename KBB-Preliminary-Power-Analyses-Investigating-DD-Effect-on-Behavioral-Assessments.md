@@ -9,6 +9,18 @@ This wikipage will outline the several power analyses implemented on models test
 6. BRIEF-2 Parent Form (BRP)
  
 
+# Overall Findings
+
+| Assessment | Children # | HOH # | DD Adjusted Slope | DD Adjusted Slope Sig  | DD Unadjusted Effect Size (Eta Sq) | DD Power | Children # for 80% Power (Cap at 1000 children) | Takeaway|
+|-----|----|-----|-----|-----|----|---|----|----|
+| ZAT | 663 | 356 | -10.753 | Yes | 0.02 | 72% | 148 more children | Could be done in 5 months |
+| Vineland-II | 815 | 360 | -13.454 | Yes | ~0 | 18% | Unrealistic number | Doesn't matter, we will never get there |
+| LDS | 846 | 370 | -1.2505 | Yes | ~0 | 13% | Unrealistic number | Doesn't matter, we will never get there |
+| PR | 770 | 368 | -1.3803 | Yes | ~0 | 11% | Unrealistic number | Doesn't matter, we will never get there |
+| TR | 774 | 368 | -0.7053 | Yes | ~0 | 30% | Unrealistic number | Doesn't matter, we will never get there |
+| BRP | 787 | 369 | 5.3636 | Yes | 0.04 | 99% | We have met it | We can discontinue this task |
+
+
 # The Zambian Achievement Test (ZAT)
 
 | Effect of DD on ZAT Composite Scores | Effect of DD on ZAT 4 Subtests | # of Households with Varying # of Children |
@@ -166,7 +178,7 @@ This wikipage will outline the several power analyses implemented on models test
 | <img width="571" alt="Screenshot 2025-05-31 at 7 31 08 AM" src="https://github.com/user-attachments/assets/72b8979e-f2c3-4a56-94f6-7f4578f62f2e" />| <img width="258" alt="Screenshot 2025-05-31 at 7 40 49 AM" src="https://github.com/user-attachments/assets/d42f3c6e-cd9f-4eb1-b3ec-75995d7ac351" /> |  <img width="402" alt="Screenshot 2025-05-31 at 7 31 38 AM" src="https://github.com/user-attachments/assets/ff28c87c-0e5c-4aba-8738-dd8a0527932f" />|
 
 - DD status was significant and led to more problems being reported (slope = 5.3636)
-- The effect size of DD is very small (partial eta square = 4)
+- The effect size of DD is very small (partial eta square = .04)
 - The current power for DD status is 99%
 
 | Simulated Sample Size and DD Effect Power | Simulated Sample Size and DD Effect Power Plot |
