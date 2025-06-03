@@ -19,7 +19,8 @@ This wikipage will outline the several power analyses implemented on models test
 | PR | 770 | 368 | -1.3803 | Yes | ~0 | 11% | Unrealistic number | Doesn't matter, we will never get there |
 | TR | 774 | 368 | -0.7053 | Yes | ~0 | 30% | Unrealistic number | Doesn't matter, we will never get there |
 | BRP | 787 | 369 | 5.3636 | Yes | 0.04 | 99% | We have met it | We can discontinue this task |
-
+| LDS & TR | 774 | 369 | 0.39919 | No | ~0 | 18.10% | Unrealistic number | Doesn't matter, we will never get there |
+| LDS, TR & PR | 694 | 358 | -0.8167 | No | ~0 | 40.80% | Is possible if we pass 1000 | I would guess 400 more children to reach 80% |
 
 # The Zambian Achievement Test (ZAT)
 
@@ -189,3 +190,109 @@ This wikipage will outline the several power analyses implemented on models test
 - The plot shows we are already in the high 90's for power
 
 **Conclusion**: We have all the power we need, maybe we do not need to collect any more data for this assessment.
+
+# Letter and Digit Span (LDS) and Triangles (TR) Multivariate
+
+**ESTIMATES ARE EXPECTED TO CHANGE EVERY TIME THE MODEL IS RAN IF SEED NOT SET**
+| Bayesian Model Output |
+|-----------------------|
+| <img width="813" alt="Screenshot 2025-06-02 at 11 51 06 PM" src="https://github.com/user-attachments/assets/97af4102-a00f-4b01-a217-3632dcc92023" /> | 
+
+
+The model above is the correct way to run a multivariate model in R, which uses Bayesian statistics.
+
+G-structure (Children)
+- The variance of the outcome attributed to child performance for Letter and Digit Span is 28.664371
+- The variance of the outcome attributed to child performance for Triangles is 12.853216
+- The covariance of the random intercepts between Letter and Digit Span and Triangles is 16.458750 (which is pretty strong)
+
+G-structure (Household)
+- The variance of the outcome attributed to household for Letter and Digit Span is 10.358663
+- The variance of the outcome attributed to household for Triangles is 4.316929
+- The covariance of the household random intercepts between Letter and Digit Span and Triangles is 4.941248 
+
+R-structure
+- 19.987946 of the variance in Letter and Digit Span was unexplained by the fixed and random effects in the model
+- 4.568366 of the variance in Triangles was unexplained by the fixed and random effects in the model
+- The covariance of the residuals is 4.759025
+
+Fixed-effects
+- The expected average performance for a child in Letter and Digit Span is 19.7854
+- The expected average performance for a child in Triangles is 11.4515
+- The effect of DD on Letter and Digit is 0.4423 (not significant)
+- The effect of DD on Triangles is 0.4589 (not significant)
+
+This shows that there is no fixed effect of DD on either Letter and Digit Span and Triangles
+
+| `lmer()` Model Output |
+|-----------------------|
+| <img width="705" alt="Screenshot 2025-06-03 at 12 02 21 AM" src="https://github.com/user-attachments/assets/9e4b0f8c-9dc1-4388-ad31-4b2d12413f37" /> |
+
+Random Effects
+- 19.174 of the variance is attributed to differences across children
+- 7.008 of the variance is attributed to differences in households
+- 14.204 is unexplained variance after controlling for random and fixed effects
+
+Fixed Effects
+- The expected performance for someone without DD on Letter and Digit Span is 19.82549
+- The expected performance for someone without DD on Triangles is 19.82549 - 8.38601 = 11.43948
+- The expected effect of DD on Letter and Digit Span is 0.39919
+- The expected effect of DD on Triangles is 0.39919 + 0.04323  = 0.44242
+- Notice that these fixed effects also are the same as those produced from the Bayesian Model, indicating this was done correctly.
+
+
+| Unadjusted Effect Size of DD | DD Fixed Effect Power |
+|------------------------------|-----------------------|
+| <img width="379" alt="Screenshot 2025-06-03 at 12 18 42 AM" src="https://github.com/user-attachments/assets/9dc07403-4606-4393-b94a-140ee93613c9" /> |  <img width="605" alt="Screenshot 2025-06-03 at 12 17 19 AM" src="https://github.com/user-attachments/assets/2a14c100-0f49-40da-904f-02270b3ba18e" />|
+
+We used the help of AI to generate data that has the same structure as our initial dataset. Since our new dataset was quite large, with 500 cluster samples, there was very little **sampling error** present when generating it- thus the random effects and the fixed effects came out very similar to the original model without anything needing to be modified in post with functions from 'simr'. From this model, we were able to calculate the power of the fixed effects and found that it was 58.80%, which is very much under powered. 
+
+| Simulated `lmer()` Model Output (Cluster n=500) | DD Fixed Effect Power |
+|-------------------------------------------------|-----------------------|
+<img width="720" alt="Screenshot 2025-06-03 at 12 32 44 AM" src="https://github.com/user-attachments/assets/3617e82f-f477-457f-a0cb-a3b1b560b5cb" /> |<img width="632" alt="Screenshot 2025-06-03 at 12 37 18 AM" src="https://github.com/user-attachments/assets/9193a2c7-c80e-4cde-b079-7e1d8b9a7b30" /> |
+
+# Letter and Digit Span (LDS), Triangles (TR), and Pattern Reasoning Multivariate
+Since the output of the multivariate model is extensive from the addition of a third outcome, we will just share the fixed effects and ignore the output of the random effects.
+
+| Bayesian Model Output (Fixed Effects Only)|
+|-------------------------------------------|
+| <img width="886" alt="Screenshot 2025-06-03 at 1 02 54 AM" src="https://github.com/user-attachments/assets/1f52bc3a-46e8-4664-a5d6-9575a529ed27" /> |
+
+Fixed Effects:
+- The expected average performance for a child in Letter and Digit Span is 21.65910
+- The expected average performance for a child in Triangles is 12.55141
+- The expected average performance for a child in Pattern Reasoning is 10.16278
+- The effect of DD on Letter and Digit is -0.82821 (not significant)
+- The effect of DD on Triangles is -0.20823 (not significant)
+- The effect of DD on Pattern Reasoning is -0.52670 (not significant)
+
+
+| `lmer()` Model Output |
+|-----------------------|
+|<img width="712" alt="Screenshot 2025-06-03 at 1 06 32 AM" src="https://github.com/user-attachments/assets/4e26d678-ca61-4217-a969-2ac0528bdd78" /> |
+
+Random Effects
+- 16.429 of the variance is attributed to differences across children
+- 6.302 of the variance is attributed to differences in households
+- 20.172 is unexplained variance after controlling for random and fixed effects
+
+Fixed Effects
+- The expected performance for someone without DD on Letter and Digit Span is 21.6587
+- The expected performance for someone without DD on Triangles is 21.6587 - 9.1315 = 12.5272
+- The expected performance for someone without DD on Pattern Reasoning is 21.6587 - 11.5199 = 10.1388
+- The expected effect of DD on Letter and Digit Span is -0.8167 
+- The expected effect of DD on Triangles is -0.8167 + 0.6113  = -0.2054
+- The expected effect of DD on Pattern Reasoning is -0.8167 + 0.2827  = -0.534
+- Notice that these fixed effects also are the same as those produced from the Bayesian Model, indicating this was done correctly.
+
+
+| Unadjusted Effect Size of DD | DD Fixed Effect Power |
+|------------------------------|-----------------------|
+| <img width="370" alt="Screenshot 2025-06-03 at 1 12 02 AM" src="https://github.com/user-attachments/assets/7a3e850f-d093-4acc-8857-58028414a788" /> |  <img width="630" alt="Screenshot 2025-06-03 at 1 17 25 AM" src="https://github.com/user-attachments/assets/87cf17b9-1bff-4e47-881d-0d7f2530165e" /> |
+
+Below we have the output of a model from a dataset that was generated to have 500 cluster samples. The output of the model produce a KBB_DD_StatusYes estimate that was quite bigger than expected, which is more likely to be a sign of sampling error- therefore, the `fixef()` function was used to weaken it to -.85, thus providing a less inflated power value. The justification is that when recreating the dataset with 450 cluster samples, the power for the fixed effect dropped from 87% down to 63%, which is too dramatic of a jump fomr just 50 clusters. 
+
+| Simulated `lmer()` Model Output (Cluster n=500) | DD Fixed Effect Power |
+|-------------------------------------------------|-----------------------|
+| <img width="722" alt="Screenshot 2025-06-03 at 1 28 08 AM" src="https://github.com/user-attachments/assets/c02490f7-4fdb-48ee-8b9d-90a0d88906f4" /> | <img width="584" alt="Screenshot 2025-06-03 at 2 17 13 AM" src="https://github.com/user-attachments/assets/9ddc546a-c679-4fdc-80d9-add155cb4071" /> |
+
