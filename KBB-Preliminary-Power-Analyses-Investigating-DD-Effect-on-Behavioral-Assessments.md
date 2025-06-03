@@ -11,16 +11,16 @@ This wikipage will outline the several power analyses implemented on models test
 
 # Overall Findings
 
-| Assessment | Current Children # | Current HOH # | DD Adjusted Slope | DD Adjusted Slope Sig  | DD Unadjusted Effect Size (Eta Sq) | Current DD Power | Children # for 80% Power (Cap at 1000 children) | Takeaway|
-|-----|----|-----|-----|-----|----|---|----|----|
-| ZAT | 663 | 356 | -10.753 | Yes | 0.02 | 72% | 148 more children | Could be done in 5 months |
-| Vineland-II | 815 | 360 | -13.454 | Yes | ~0 | 18% | Unrealistic number | Doesn't matter, we will never get there |
-| LDS | 846 | 370 | -1.2505 | Yes | ~0 | 13% | Unrealistic number | Doesn't matter, we will never get there |
-| PR | 770 | 368 | -1.3803 | Yes | ~0 | 11% | Unrealistic number | Doesn't matter, we will never get there |
-| TR | 774 | 368 | -0.7053 | Yes | ~0 | 30% | Unrealistic number | Doesn't matter, we will never get there |
-| BRP | 787 | 369 | 5.3636 | Yes | 0.04 | 99% | We have met it | We can discontinue this task |
-| LDS & TR | 774 | 369 | 0.39919 | No | ~0 | 18.10% | Unrealistic number | Doesn't matter, we will never get there |
-| LDS, TR & PR | 694 | 358 | -0.8167 | No | ~0 | 40.80% | Is possible if we pass 1000 | I would guess 400 more children to reach 80% |
+|Model | Assessment | Current Children # | Current HOH # | DD Adjusted Slope (Uni)| DD Adjusted Slope Sig (Uni) | DD Unadjusted Effect Size (Eta Sq) | Current Unadjusted DD Power | Children # for 80% Power | Power at n=1000 | Power at n = 2000 | Power at n = 3000 | Power at n = 4000 |
+|-----|-----|----|-----|-----|-----|----|---|----|----|----|----|----|
+| Univariate | ZAT | 663 | 356 | -10.753 | Yes | 0.02 | 72% | 148 more children | |
+| Univariate | Vineland-II | 815 | 360 | -13.454 | Yes | ~0 | 18% | Unrealistic number |  |
+| Univariate | LDS | 846 | 370 | -1.2505 | Yes | ~0 | 13% | Unrealistic number | 14% | 30% | 41% | 49% |
+| Univariate | PR | 770 | 368 | -1.3803 | Yes | ~0 | 11% | Unrealistic number | 13% | 20% | 25% | 35% |
+| Univariate | TR | 774 | 368 | -0.7053 | Yes | ~0 | 30% | ~2900 | 42% | 68%  | 93% | - | 
+| Univariate | BRP | 787 | 369 | 5.3636 | Yes | 0.04 | 99% | We have met it | - | - | - | - |
+| Multivariate | LDS & TR | 774 | 369 | 0.39919 | No | ~0 | 18.10% | ~2400 | 59% | 65% | 87% | - |
+| Multivariate | LDS, TR & PR | 694 | 358 | -0.8167 | No | ~0 | 40.80% | ~1200 | 75% | 95% | -  | - |
 
 # The Zambian Achievement Test (ZAT)
 
@@ -251,6 +251,12 @@ We used the help of AI to generate data that has the same structure as our initi
 |-------------------------------------------------|-----------------------|
 <img width="720" alt="Screenshot 2025-06-03 at 12 32 44 AM" src="https://github.com/user-attachments/assets/3617e82f-f477-457f-a0cb-a3b1b560b5cb" /> |<img width="632" alt="Screenshot 2025-06-03 at 12 37 18 AM" src="https://github.com/user-attachments/assets/9193a2c7-c80e-4cde-b079-7e1d8b9a7b30" /> |
 
+**Additionally Tests**
+| Cluster Size | Children Size | Power |
+|--------------|---------------|--------|
+| 995  | 2090  |   66%  |
+| 1430  |  3003  |  87.30%   |
+
 # Letter and Digit Span (LDS), Triangles (TR), and Pattern Reasoning Multivariate
 Since the output of the multivariate model is extensive from the addition of a third outcome, we will just share the fixed effects and ignore the output of the random effects.
 
@@ -294,5 +300,6 @@ Below we have the output of a model from a dataset that was generated to have 50
 
 | Simulated `lmer()` Model Output (Cluster n=500) | DD Fixed Effect Power |
 |-------------------------------------------------|-----------------------|
-| <img width="722" alt="Screenshot 2025-06-03 at 1 28 08 AM" src="https://github.com/user-attachments/assets/c02490f7-4fdb-48ee-8b9d-90a0d88906f4" /> | <img width="584" alt="Screenshot 2025-06-03 at 2 17 13 AM" src="https://github.com/user-attachments/assets/9ddc546a-c679-4fdc-80d9-add155cb4071" /> |
+| <img width="732" alt="Screenshot 2025-06-03 at 9 17 07 AM" src="https://github.com/user-attachments/assets/2651b15c-83f3-4389-b79e-5d3b6e35c146" /> | <img width="579" alt="Screenshot 2025-06-03 at 9 23 13 AM" src="https://github.com/user-attachments/assets/276ae4c2-e642-42c2-9ae4-8d12c8067b42" /> |
+
 
