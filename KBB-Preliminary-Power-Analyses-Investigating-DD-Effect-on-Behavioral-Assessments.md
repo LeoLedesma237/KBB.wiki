@@ -7,6 +7,8 @@ This wikipage will outline the several power analyses implemented on models test
 4. Pattern Reasoning (PR)
 5. Triangles (TR)
 6. BRIEF-2 Parent Form (BRP)
+7. Auditory Attention (AA)
+8. Response Set (RS)
  
 
 # Overall Findings
@@ -19,6 +21,9 @@ This wikipage will outline the several power analyses implemented on models test
 | Univariate | PR | 770 | 368 | -1.3803 | Yes | ~0 | 11% | Unrealistic number | 13% | 20% | 25% | 35% |
 | Univariate | TR | 774 | 368 | -0.7053 | Yes | ~0 | 30% | ~2900 | 42% | 68%  | 93% | - | 
 | Univariate | BRP | 787 | 369 | 5.3636 | Yes | 0.04 | 99% | We have met it | - | - | - | - |
+| Univariate | AA | 625 | 335 | -0.24354 | Yes | 0.02 | 18% | Unrealistic number | 22% | 40% | 53% | 66% | 
+| Univariate | RS | 557 | 323 | -0.59744 | Yes | 0.07 | 60% | ~950  | 81% | - | - | - | 
+| Multivariate | AA & RS | 530 | 319 | -0.1917  | No | ~0 | 29% |   |  |  |  |  |
 | Multivariate | LDS & TR | 774 | 369 | 0.39919 | No | ~0 | 18.10% | ~2400 | 59% | 65% | 87% | - |
 | Multivariate | LDS, TR & PR | 694 | 358 | -0.8167 | No | ~0 | 40.80% | ~1200 | 75% | 95% | -  | - |
 
@@ -169,7 +174,7 @@ This wikipage will outline the several power analyses implemented on models test
 |-------------------------------------|------------------------------|--------------------------------------------|
 | <img width="679" alt="Screenshot 2025-05-31 at 7 27 10 AM" src="https://github.com/user-attachments/assets/c3375c8e-17bd-4c74-a0de-8b6b84247f1e" /> | <img width="720" alt="Screenshot 2025-05-31 at 7 27 27 AM" src="https://github.com/user-attachments/assets/aab64ec4-9892-46ce-8c2c-8650bb04b957" /> | <img width="720" alt="Screenshot 2025-05-31 at 7 27 58 AM" src="https://github.com/user-attachments/assets/41ed274a-cf64-4194-aa08-3baa6aa2bb01" /> |
 
-- There are 787 children with ZAT data from 369 households
+- There are 787 children with BRIEF2 data from 369 households
 - It appears that children with DD may have higher BRIEF2 composite scores than nonDD
 - The effect of DD on the composite score may be due to performance differences on Emotional Control, Shift, Task Monitor, and Working Memory.
 - Since only children between 5-18 are eligible for this assessment, there are around 70 households that only have 1 child. This is important since this will weaken our power.
@@ -190,6 +195,61 @@ This wikipage will outline the several power analyses implemented on models test
 - The plot shows we are already in the high 90's for power
 
 **Conclusion**: We have all the power we need, maybe we do not need to collect any more data for this assessment.
+
+
+# Auditory Attention (AA)
+
+| Effect of DD on AA Composite Score | Effect of DD on AA 4 Scoring Criteria | # of Households with Varying # of Children |
+|------------------------------------|---------------------------------------|--------------------------------------------|
+| ![Screenshot 2025-06-04 at 1 20 15 AM](https://github.com/user-attachments/assets/67f84e47-1f97-444c-8bfb-ca48cee94fea) | ![Screenshot 2025-06-04 at 1 31 17 AM](https://github.com/user-attachments/assets/53a833ce-09fb-4cd6-8e03-d1ba65ece7d6) |  ![Screenshot 2025-06-04 at 1 21 00 AM](https://github.com/user-attachments/assets/5b77f41d-94e6-4271-98e4-32b57bde9e61) |
+
+- There are 625 children with AA data from 335 households
+- It appears that children with DD may have a lower Auditory Attention composite z-score than nonDD
+- From the four scoring criteria available, it seems that DD children tend to make more omissions errors and get less target trials correct (notice these two are redundant aka highly correlated). 
+- Since only children between 5-16 are eligible for this assessment, there are around 85 households that only have 1 child. This is important since this will weaken our power.
+
+| Model with Covariates Output (DROPPED ALL NAS) | Unadjusted Effect Size of DD | DD Fixed Effect Power |
+|------------------------------------------------|------------------------------|-----------------------|
+| ![Screenshot 2025-06-04 at 1 49 12 AM](https://github.com/user-attachments/assets/63ea9a47-9d0b-448d-af03-0ca7df4a174f)| ![Screenshot 2025-06-04 at 1 51 13 AM](https://github.com/user-attachments/assets/fe132c1d-b66d-4a32-90a5-7976eb1c506d) | ![Screenshot 2025-06-04 at 1 54 04 AM](https://github.com/user-attachments/assets/7fd201ec-be73-4d4d-afde-5fd1fb08232a) |
+
+- DD status was significant and led to poorer performance (slope = -0.24354)
+- The effect size of DD is very small (partial eta square = .02)
+- The current power for DD status is 18%
+
+| Simulated Sample Size and DD Effect Power | Simulated Sample Size and DD Effect Power Plot |
+|-------------------------------------------|------------------------------------------------|
+| ![Screenshot 2025-06-04 at 2 09 23 AM](https://github.com/user-attachments/assets/186e6452-c3ff-4ac5-90a7-4c14a418e156) | 
+![Screenshot 2025-06-04 at 2 09 52 AM](https://github.com/user-attachments/assets/e38ba7c8-b78b-40f0-83f7-affeb8c68fc4)  |
+
+- Looking at the table, having data from 500 households or 1,080 children still puts us nowhere near 80%
+- The plot shows power seems to plateau around 24%
+
+
+# Response Set (RS)
+
+| Effect of DD on AA Composite Score | Effect of DD on AA 4 Scoring Criteria | # of Households with Varying # of Children |
+|------------------------------------|---------------------------------------|--------------------------------------------|
+| ![Screenshot 2025-06-04 at 2 25 40 AM](https://github.com/user-attachments/assets/232f20b0-1543-457e-af2d-83501ac29af3) | ![Screenshot 2025-06-04 at 2 28 21 AM](https://github.com/user-attachments/assets/9c093420-f108-472e-a30c-a80f7cd13aa1)| ![Screenshot 2025-06-04 at 2 28 52 AM](https://github.com/user-attachments/assets/a5115e8f-37f9-4597-93ed-9a71c38545d7) |
+
+- There are 557 children with ZAT data from 323 households
+- It appears that children with DD may have a lower Response Set composite z-score than nonDD
+- From the four scoring criteria available, it seems that DD children tend to make more more mistakes overall and get less targets correctly. 
+- Since only children between 7-16 are eligible for this assessment, there are around 130 households that only have 1 child. This is important since this will weaken our power.
+
+| Model with Covariates Output (DROPPED ALL NAS) | Unadjusted Effect Size of DD | DD Fixed Effect Power |
+|------------------------------------------------|------------------------------|-----------------------|
+| ![Screenshot 2025-06-04 at 2 33 57 AM](https://github.com/user-attachments/assets/63744e30-485a-4f1c-bbac-58734ca7425a) | ![Screenshot 2025-06-04 at 2 34 49 AM](https://github.com/user-attachments/assets/3c06117c-00e1-4d17-9d5f-d4369ef0ea17) | ![Screenshot 2025-06-04 at 2 40 32 AM](https://github.com/user-attachments/assets/277f060f-ef2f-4f91-8f32-34c353060f36) |
+
+- DD status was significant and led to poorer performance (slope = -0.59744)
+- The effect size of DD is alright (partial eta square = .07)
+- The current power for DD status is 60%
+
+| Simulated Sample Size and DD Effect Power | Simulated Sample Size and DD Effect Power Plot |
+|-------------------------------------------|------------------------------------------------|
+| ![Screenshot 2025-06-04 at 2 55 57 AM](https://github.com/user-attachments/assets/f44db937-cc52-4d1c-9bc4-41017d5856d1) | ![Screenshot 2025-06-04 at 2 56 25 AM](https://github.com/user-attachments/assets/a5509d46-5927-45dd-a8f8-cf7199af81d7) |
+
+- Looking at the table, having data from 500 households or 881 children still puts us very close to 80%. This is more of a consequence of having less children within a household that are eligible for this task. 
+
 
 # Letter and Digit Span (LDS) and Triangles (TR) Multivariate
 
