@@ -199,6 +199,11 @@ This wikipage will outline the several power analyses implemented on models test
 
 # Auditory Attention (AA)
 
+| Raw Data (Original Units) |
+|---------------------------|
+| <img width="550" alt="Screenshot 2025-06-04 at 10 55 57 AM" src="https://github.com/user-attachments/assets/b932b1f8-0dd0-4bd2-afb2-099ceebe98f9" /> |
+
+
 | Effect of DD on AA Composite Score | Effect of DD on AA 4 Scoring Criteria | # of Households with Varying # of Children |
 |------------------------------------|---------------------------------------|--------------------------------------------|
 | ![Screenshot 2025-06-04 at 1 20 15 AM](https://github.com/user-attachments/assets/67f84e47-1f97-444c-8bfb-ca48cee94fea) | ![Screenshot 2025-06-04 at 1 31 17 AM](https://github.com/user-attachments/assets/53a833ce-09fb-4cd6-8e03-d1ba65ece7d6) |  ![Screenshot 2025-06-04 at 1 21 00 AM](https://github.com/user-attachments/assets/5b77f41d-94e6-4271-98e4-32b57bde9e61) |
@@ -227,7 +232,12 @@ This wikipage will outline the several power analyses implemented on models test
 
 # Response Set (RS)
 
-| Effect of DD on AA Composite Score | Effect of DD on AA 4 Scoring Criteria | # of Households with Varying # of Children |
+| Raw Data (Original Units) |
+|---------------------------|
+| <img width="550" alt="Screenshot 2025-06-04 at 10 56 45 AM" src="https://github.com/user-attachments/assets/5f96798e-be5b-4a54-857d-20a72724745b" /> |
+
+
+| Effect of DD on RS Composite Score | Effect of DD on RS 4 Scoring Criteria | # of Households with Varying # of Children |
 |------------------------------------|---------------------------------------|--------------------------------------------|
 | ![Screenshot 2025-06-04 at 2 25 40 AM](https://github.com/user-attachments/assets/232f20b0-1543-457e-af2d-83501ac29af3) | ![Screenshot 2025-06-04 at 2 28 21 AM](https://github.com/user-attachments/assets/9c093420-f108-472e-a30c-a80f7cd13aa1)| ![Screenshot 2025-06-04 at 2 28 52 AM](https://github.com/user-attachments/assets/a5115e8f-37f9-4597-93ed-9a71c38545d7) |
 
