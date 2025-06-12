@@ -15,4 +15,5 @@ Here we will layout detailed steps to correctly give children that meet criteria
 - **Step 10**: Copy and paste the newly matched siblings, half-siblings, and cousins into the 'MatchedIDs' then save and close the excel.
 - **Step 11**: Rerun the lines after the 'REST OF SCRIPT IS AUTOMATIC' message to check for discrepancies (if so fix them)
 - **Step 12**: Upload 'Final_ID_Tracker_send_to_A.xlsx' in TEAMS (rename the older version and move it into the Outdated folder)
+- **Step 13**: Update ID Errors (if any)
  
