@@ -21,8 +21,8 @@ Additionally, the sums of the scales 1. Emotionally Reactive, 2. Anxious/Depress
 ## CBCL 3-6 Model Comparison
 As evident by the NA's in the model comparison table below, both the Three Factor and the Hierarchical Two Factors Correlated model produced Heywood cases. These are instances where the variance of a first order factor or an indicator are negative, representing that more variance than possible was explained through the model. In other words, the models are failing to correctly capture the data- thus these models will be excluded from further comparison. When comparing the remaining two models, the Hierarchical Two Factor model produces the better fit by a long shot, which is a great thing! 
 
-| Model Comparison Results |
-|--------------------------|
+| Model Comparison Results (n=133) |
+|----------------------------------|
 | ![Screenshot 2025-07-01 at 12 42 41 AM](https://github.com/user-attachments/assets/837c4a53-682e-43b1-81f9-34e8dfb90c69) |
 
 
@@ -57,15 +57,15 @@ Additionally, the sums of the scales 1. Anxious/Depressed, 2. Withdrawn/Depresse
 ## CBCL 6-18 Model Comparison
 Something interesting occurs when comparing the models specified for data of the older children. This time, there are no Heywood cases present, thus all models can be fairly compared to each other. However, the General Factor Model seems to be the obvious winner among the four models. This is obviously not good since this is good evidence that the factor structure for the CBCL6-18 is not being maintained. 
 
-| Model Comparison Results |
-|--------------------------|
+| Model Comparison Results (n = 830)|
+|-----------------------------------|
 | ![Screenshot 2025-07-01 at 1 00 04 AM](https://github.com/user-attachments/assets/a59c0ae3-dab5-4636-b6de-5eced8ba2251) |
 
 ## General Factor Model Visualization
 Below we can see the standardized factor loadings of the general factor model. Since there is only one factor, there are no residual factor variances to worry about. With the exception of the factor loading for Rule Breaking (RB) the factor loadings overall are pretty good. Thus this shows that the General Factor Model fits the data well, but this is not what we were hoping to see. 
 
-| General Factor Model |
-|-------------------------------|
+| General Factor Model  |
+|-----------------------|
 | ![Screenshot 2025-07-01 at 1 03 05 AM](https://github.com/user-attachments/assets/d2bce368-365d-44b8-81ce-7e34a556521b)|
 
 ## Takeaway
