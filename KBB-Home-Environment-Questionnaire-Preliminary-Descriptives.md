@@ -34,7 +34,7 @@ Below are results for categorical questions asked to the parent/caregiver of the
 **Probands** are:
 - More likely to be currently attending or be enrolled in school than siblings.
 - More likely to miss school for being sick or for needing to do work at the home.
-- More likely to have behavioral problems at school.
+- More likely to have learning problems at school (this was confirmed looking at the follow up question responses).
 - Equally likely to skip a grade compared to siblings.
 - Slightly more likely to repeat a grade compared to siblings.
 
