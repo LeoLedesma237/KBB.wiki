@@ -127,6 +127,10 @@ Many of these pages will directly relate to the creation of the parent reports
 - Categorical CFA of the PSC data: [KBB categorical CFA of PSC](https://github.com/LeoLedesma237/KBB/wiki/KBB-categorical-CFA-of-PSC)
 - Categorical CFA of the CBCL1.5-6 and CBCL6-18: [KBB categorical CFA results of both CBCLs](https://github.com/LeoLedesma237/KBB/wiki/KBB-categorical-CFA-results-of-both-CBCLs)
 
+# Home Environment Preliminary Analysis
+- Here is a preliminary analysis of the Home Environment Questionnaire: [KBB Home Environment Questionnaire Preliminary Descriptives](https://github.com/LeoLedesma237/KBB/wiki/KBB-Home-Environment-Questionnaire-Preliminary-Descriptives)
+
+
 # Behavioral Data Power Analyses
 - This section will be used to detail power analyses used on certain assessments to see if we should still collect on them or not: [KBB Preliminary Power Analyses Investigating DD Effect on Behavioral Assessments](https://github.com/LeoLedesma237/KBB/wiki/KBB-Preliminary-Power-Analyses-Investigating-DD-Effect-on-Behavioral-Assessments)
 
