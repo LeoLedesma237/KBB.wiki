@@ -20,24 +20,28 @@ We will start with the questions that require a continuous response. Here we wil
 
 | Q11,  Q12,  Q13 & Q18 |
 |-----------------------|
-| <img width="1200" alt="Screenshot 2025-07-01 at 10 04 03 PM" src="https://github.com/user-attachments/assets/fd3535a1-25f1-4090-adfb-38dced836e52" /> |
+| <img width="1200" alt="Screenshot 2025-07-02 at 5 31 50 PM" src="https://github.com/user-attachments/assets/9d143975-7135-4353-9af4-f32384f8eeeb" /> |
+
 
 Additionally we have the distribution of these scores for these items. Interestingly, a lot of responses were 0, which may mean the child did not go to school or it might be used as testers as a 'Not Applicable' (maybe they are too young). These 0's were removed when calculating the means above to give a more accurate representation of the data (not done for the time spent studying question).
 
 | Q11,  Q12,  Q13 & Q18 Response Distribution |
 |---------------------------------------------|
-| <img width="884" alt="Screenshot 2025-07-01 at 10 04 46 PM" src="https://github.com/user-attachments/assets/c94724aa-1d61-4805-934a-bb787bb8e16b" /> |
+| <img width="954" alt="Screenshot 2025-07-02 at 5 35 33 PM" src="https://github.com/user-attachments/assets/67ad4ac4-1922-41d8-bce5-22dfa03719f2" />|
+
 
 ## Results (Categorical Variables):
 Below are results for categorical questions asked to the parent/caregiver of the child. For the most part the results seem to follow what we would expect. 
 
 **Probands** are:
-- More likely to be currently attending or be enrolled in school than siblings.
-- More likely to miss school for being sick or for needing to do work at the home.
-- More likely to have learning problems at school (this was confirmed looking at the follow up question responses).
-- Equally likely to skip a grade compared to siblings.
-- Slightly more likely to repeat a grade compared to siblings.
+- Slightly more likely to be currently attending school/be enrolled in school than siblings
+- Much more likely to miss school due to being sick
+- Equally likely to miss school due to work required at the home
+- Much more likely to have problems at school (these are related to learning difficulties or school item expenses)
+- Equally likely to skip a grade as siblings
+- Much more likely to repeat a grade
 
-| Q14, Q15, Q16, Q17, Q19, Q20, Q21 |
-|-----------------------------------|
-| <img width="650" alt="Screenshot 2025-07-01 at 10 19 04 PM" src="https://github.com/user-attachments/assets/0f44857e-e4f3-483a-bc9b-8320af402f17" /> |
+| Q14, Q15, Q16, Q17  | Q19, Q20, Q21|
+|---------------------|--------------|
+| <img width="650" alt="Screenshot 2025-07-01 at 10 19 04 PM" src="https://github.com/user-attachments/assets/c8de9f67-f6be-41d2-99d8-49a3d004bf38" /> |  <img width="517" alt="Screenshot 2025-07-02 at 5 44 17 PM" src="https://github.com/user-attachments/assets/b526c6cc-402f-4bad-bdc2-51e7919919c4" /> |
+
