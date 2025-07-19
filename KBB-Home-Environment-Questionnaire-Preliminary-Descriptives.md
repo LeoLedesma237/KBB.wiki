@@ -45,3 +45,38 @@ Below are results for categorical questions asked to the parent/caregiver of the
 |---------------------|--------------|
 | <img width="650" alt="Screenshot 2025-07-01 at 10 19 04 PM" src="https://github.com/user-attachments/assets/c8de9f67-f6be-41d2-99d8-49a3d004bf38" /> |  <img width="517" alt="Screenshot 2025-07-02 at 5 44 17 PM" src="https://github.com/user-attachments/assets/b526c6cc-402f-4bad-bdc2-51e7919919c4" /> |
 
+## Further follow up (Qualifying by Age and Sex)
+To identify how sex or age could influence the findings from above, we can plot the proportions of an event (ex: school attendance or problems at school) for the following four groups across age (3-18 years old):
+1. Proband Males 
+2. Proband Females
+3. Sibling Males
+4. Sibling Females
+
+Additionally, we will be running logistic regressions to look for main effects or interactions of Proband status (Relatedness). To do this we will generate the following four logistic regression models and compare them to each other using the `anova()` function using a Chi-squared test. The best fitting model will be the one that gets interpreted. 
+- Mod1: y ~ Relatedness + Sex + Age
+- Mod2: y ~ Relatedness + Sex + Age + Relatedness:Age
+- Mod3: y ~ Relatedness + Sex + Age + Relatedness:Age + Relatedness:Sex
+- Mod4: y ~ Relatedness + Sex + Age + Relatedness:Sex + Relatedness:Age + Sex:Age + Relatedness:Sex:Age
+
+| Attending School Plot (Proportions) | Attending School Group Frequency |
+|-------------------------------------|----------------------------------|  
+|  <img width="839" height="449" alt="Screenshot 2025-07-19 at 7 52 34 AM" src="https://github.com/user-attachments/assets/f05ba380-27ca-424f-97b0-95fadbb47c66" /> |  <img width="567" height="249" alt="Screenshot 2025-07-19 at 8 06 26 AM" src="https://github.com/user-attachments/assets/ea00f5a5-21d9-4f67-ac73-e1008715ebcb" /> |
+
+| Ever Enrolled in School Plot (Proportions) | Ever Enrolled in School Group Frequency |
+|--------------------------------------------|-----------------------------------------|  
+| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 56 22 AM" src="https://github.com/user-attachments/assets/8f88715b-02b2-4cdc-a095-954d64f46895" /> | 
+
+
+| Problems at School Plot (Proportions) | Problems at School Group Frequency |
+|---------------------------------------|------------------------------------|  
+| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 57 35 AM" src="https://github.com/user-attachments/assets/85299c76-7194-47d7-81f1-9277ccef711b" /> | 
+
+| Skipped Grade Plot (Proportions) | Skipped Grade Group Frequency |
+|----------------------------------|-------------------------------|  
+| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 59 02 AM" src="https://github.com/user-attachments/assets/2f76c9e6-252e-4bec-857c-56ee49da8764" /> |
+
+
+| Repeated a Grade Plot (Proportions) | Repeated a Grade Group Frequency |
+|-------------------------------------|----------------------------------|
+| <img width="861" height="447" alt="Screenshot 2025-07-19 at 8 05 16 AM" src="https://github.com/user-attachments/assets/c1ddf4f2-42c8-4730-97e3-5a43e7e070aa" /> | |
+
