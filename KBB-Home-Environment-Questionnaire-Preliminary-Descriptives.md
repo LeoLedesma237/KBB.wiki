@@ -60,13 +60,20 @@ Additionally, we will be running logistic regressions to look for main effects o
 
 Below we will plot descriptives of the data by creating groups with level combinations of Age (3-18), Sex (M,F), and Relatedness (Proband, Sibling), and calculating the proportion of the event being true for these groups. This will be followed by the results of the final model. Lastly, the `plot_model()` function plot will be showed to look at the predicted probabilities of the event being true across age for both probands and their siblings. 
 
+**Age was not centered**. There is not really a reason to center it, all this would do is change the estimates to represent differences when age is at the average instead of at 3 years old. The predicted probability graphs express the exact same information except across all levels of Age instead of one like the intercept does. The SE from the graphs should inform us at what ages we see differences between proband and sibling (if the interaction is significant). 
 
-**DISCLAIMER: Age is centered**
+### Attending School
 
-| Attending School Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
-|-------------------------------------|--------------------|------------------------------| 
-|  <img width="839" height="449" alt="Screenshot 2025-07-19 at 7 52 34 AM" src="https://github.com/user-attachments/assets/f05ba380-27ca-424f-97b0-95fadbb47c66" /> | <img width="592" height="540" alt="Screenshot 2025-07-20 at 7 44 15 PM" src="https://github.com/user-attachments/assets/669ef45c-8cf0-4ff7-a5c2-03cdf6599f42" /> |  <img width="538" height="348" alt="Screenshot 2025-07-20 at 7 45 32 PM" src="https://github.com/user-attachments/assets/2c62c09f-ab41-4d82-b006-9f74f3a0125a" /> |
 
+| Attending School Plot (Proportions) | Predicted Probabilities Plot |
+|-------------------------------------|--------------------|
+|  <img width="650" height="449" alt="Screenshot 2025-07-19 at 7 52 34 AM" src="https://github.com/user-attachments/assets/f05ba380-27ca-424f-97b0-95fadbb47c66" /> | <img width="592" height="540" alt="Screenshot 2025-07-20 at 7 44 15 PM" src="https://github.com/user-attachments/assets/669ef45c-8cf0-4ff7-a5c2-03cdf6599f42" /> | 
+
+| Final Model Output |
+|--------------------|
+| 
+
+<img width="538" height="348" alt="Screenshot 2025-07-20 at 7 45 32 PM" src="https://github.com/user-attachments/assets/2c62c09f-ab41-4d82-b006-9f74f3a0125a" />
 
 
 | Ever Enrolled in School Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
