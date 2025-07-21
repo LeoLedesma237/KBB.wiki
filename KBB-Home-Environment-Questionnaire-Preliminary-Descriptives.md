@@ -52,31 +52,38 @@ To identify how sex or age could influence the findings from above, we can plot 
 3. Sibling Males
 4. Sibling Females
 
-Additionally, we will be running logistic regressions to look for main effects or interactions of Proband status (Relatedness). To do this we will generate the following four logistic regression models and compare them to each other using the `anova()` function using a Chi-squared test. The best fitting model will be the one that gets interpreted. 
+Additionally, we will be running logistic regressions to look for main effects of Proband status (Relatedness), while controlling for age and sex. We will also include interaction effects if appropriate. To do this we will generate the following four logistic regression models and compare them to each other using the `anova()` function using a Chi-squared test. The best fitting model will be the one that gets interpreted as the **final model**. 
 - Mod1: y ~ Relatedness + Sex + Age
 - Mod2: y ~ Relatedness + Sex + Age + Relatedness:Age
 - Mod3: y ~ Relatedness + Sex + Age + Relatedness:Age + Relatedness:Sex
 - Mod4: y ~ Relatedness + Sex + Age + Relatedness:Sex + Relatedness:Age + Sex:Age + Relatedness:Sex:Age
 
-| Attending School Plot (Proportions) | Attending School Group Frequency |
-|-------------------------------------|----------------------------------|  
-|  <img width="839" height="449" alt="Screenshot 2025-07-19 at 7 52 34 AM" src="https://github.com/user-attachments/assets/f05ba380-27ca-424f-97b0-95fadbb47c66" /> |  <img width="567" height="249" alt="Screenshot 2025-07-19 at 8 06 26 AM" src="https://github.com/user-attachments/assets/ea00f5a5-21d9-4f67-ac73-e1008715ebcb" /> |
+Below we will plot descriptives of the data by creating groups with level combinations of Age (3-18), Sex (M,F), and Relatedness (Proband, Sibling), and calculating the proportion of the event being true for these groups. This will be followed by the results of the final model. Lastly, the `plot_model()` function plot will be showed to look at the predicted probabilities of the event being true across age for both probands and their siblings. 
 
-| Ever Enrolled in School Plot (Proportions) | Ever Enrolled in School Group Frequency |
+
+**DISCLAIMER: Age is centered**
+
+| Attending School Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
+|-------------------------------------|--------------------|------------------------------| 
+|  <img width="839" height="449" alt="Screenshot 2025-07-19 at 7 52 34 AM" src="https://github.com/user-attachments/assets/f05ba380-27ca-424f-97b0-95fadbb47c66" /> | <img width="592" height="540" alt="Screenshot 2025-07-20 at 7 44 15 PM" src="https://github.com/user-attachments/assets/669ef45c-8cf0-4ff7-a5c2-03cdf6599f42" /> |  <img width="538" height="348" alt="Screenshot 2025-07-20 at 7 45 32 PM" src="https://github.com/user-attachments/assets/2c62c09f-ab41-4d82-b006-9f74f3a0125a" /> |
+
+
+
+| Ever Enrolled in School Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
 |--------------------------------------------|-----------------------------------------|  
-| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 56 22 AM" src="https://github.com/user-attachments/assets/8f88715b-02b2-4cdc-a095-954d64f46895" /> | 
+| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 56 22 AM" src="https://github.com/user-attachments/assets/8f88715b-02b2-4cdc-a095-954d64f46895" /> |  |     |
 
 
-| Problems at School Plot (Proportions) | Problems at School Group Frequency |
+| Problems at School Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
 |---------------------------------------|------------------------------------|  
-| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 57 35 AM" src="https://github.com/user-attachments/assets/85299c76-7194-47d7-81f1-9277ccef711b" /> | 
+| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 57 35 AM" src="https://github.com/user-attachments/assets/85299c76-7194-47d7-81f1-9277ccef711b" /> |  |     |
 
-| Skipped Grade Plot (Proportions) | Skipped Grade Group Frequency |
+| Skipped Grade Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
 |----------------------------------|-------------------------------|  
-| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 59 02 AM" src="https://github.com/user-attachments/assets/2f76c9e6-252e-4bec-857c-56ee49da8764" /> |
+| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 59 02 AM" src="https://github.com/user-attachments/assets/2f76c9e6-252e-4bec-857c-56ee49da8764" /> |  |     |
 
 
-| Repeated a Grade Plot (Proportions) | Repeated a Grade Group Frequency |
+| Repeated a Grade Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
 |-------------------------------------|----------------------------------|
-| <img width="861" height="447" alt="Screenshot 2025-07-19 at 8 05 16 AM" src="https://github.com/user-attachments/assets/c1ddf4f2-42c8-4730-97e3-5a43e7e070aa" /> | |
+| <img width="861" height="447" alt="Screenshot 2025-07-19 at 8 05 16 AM" src="https://github.com/user-attachments/assets/c1ddf4f2-42c8-4730-97e3-5a43e7e070aa" /> |  |     |
 
