@@ -52,30 +52,40 @@ To identify how sex or age could influence the findings from above, we can plot 
 3. Sibling Males
 4. Sibling Females
 
-Additionally, we will be running logistic regressions to look for main effects of Proband status (Relatedness), while controlling for age and sex. We will also include interaction effects if appropriate. To do this we will generate the following four logistic regression models and compare them to each other using the `anova()` function using a Chi-squared test. The best fitting model will be the one that gets interpreted as the **final model**. 
+Additionally, we will be running logistic regressions to look for main effects of Relatedness (aka is there a significant difference between Probands and Siblings), while controlling for age and sex. We will also include interaction effects if appropriate. To do this, we will generate the following four logistic regression models and compare them to each other using the `anova()` function, with a Chi-squared test. The best fitting model will be the one that gets interpreted as the **final model**. 
 - Mod1: y ~ Relatedness + Sex + Age
 - Mod2: y ~ Relatedness + Sex + Age + Relatedness:Age
 - Mod3: y ~ Relatedness + Sex + Age + Relatedness:Age + Relatedness:Sex
 - Mod4: y ~ Relatedness + Sex + Age + Relatedness:Sex + Relatedness:Age + Sex:Age + Relatedness:Sex:Age
 
-Below we will plot descriptives of the data by creating groups with level combinations of Age (3-18), Sex (M,F), and Relatedness (Proband, Sibling), and calculating the proportion of the event being true for these groups. This will be followed by the results of the final model. Lastly, the `plot_model()` function plot will be showed to look at the predicted probabilities of the event being true across age for both probands and their siblings. 
+Below we will plot descriptives of the data by creating groups with level combinations of Age (3-18), Sex (M,F), and Relatedness (Proband, Sibling), and calculate the proportion of the event being true for these groups. This will be followed by the results of the final model. Lastly, the `plot_model()` plot will be showed to look at the predicted probabilities of the event being true across age for both probands and their siblings. 
 
-**Interpretation of the models:** The following models are all logistic regressions- thus all of the estimates are presented as log odds, which can then be exponentiated (along with their confident intervals), to produce odd ratios (OR). Since each final model will have the variables Relatedness, Sex, and Age (**not centered**), the interpretation of the intercept will represent the log-odds of the even occurring (ex: school attendance), for a child who is a sibling (not DD), who is a female, and who is 3 years old. This is very important since, if significant age and relatedness interactions are present, then the **interpretation of the estimate effect of being a proband only applies at the age of 3 years old** and will vary at different ages. Thus, this is where the `plot_model()` graph and it's standard errors will become very important for the data interpretation. 
+**Interpretation of the models:** The following models are all logistic regressions- thus all of the estimates are presented as log odds, which can then be exponentiated (along with their confident intervals), to produce odd ratios (OR). Since each final model will have the variables Relatedness, Sex, and Age (**not centered**), the interpretation of the intercept will represent the log-odds of the event occurring (ex: school attendance), for a child who is a sibling (not DD), who is a female, and who is 3 years old. This is very important because if a significant age and relatedness interaction is present, then the **interpretation of the proband effect only applies to children who are 3 years old** and will vary at older ages. Thus, this is where the `plot_model()` graph and its standard errors will become very important for data interpretation. 
 
-**Important note:** The output of these models are essentially better (more accurate) than the descriptives reported above. For example, if there is a significant age and relatedness status interaction, and it turns out in our data there are more older children for one group than another, then that means after controlling for the effect of age, the estimate for relatedness could flip to the other side! This is what occurred for school attendance, the plots show that for most age levels proband children are less likely to attend school, which contradicts the findings from above!
+**Important note:** The output of these models are essentially better (more accurate) than the descriptives reported above. For example, if there is a **significant main effect of age and no age x relatedness interaction**, and if there is a bias in our sample where the proband group is made up of more older children than the sibling group- then when we control for the effect of age, the previously reported effects for a proband could change. This is what occurred to the effects of probands on **problems at school**- it is no longer significant since it was mostly being explained by age. 
+
+Here are the descriptives of the number of children at different ages for probands and siblings. 
+
+| Number of Proband and Sibling Children Across Age |
+|---------------------------------------------------|
+| <img width="718" height="88" alt="Screenshot 2025-07-20 at 9 28 52 PM" src="https://github.com/user-attachments/assets/0c15c34e-f349-4d9b-b563-fd8073675b03" />|
+
+*We have two children that are the ages of 2 and three children that are the ages of 19- their data were dropped for the analyses below*
 
 ### Attending School
 
 | Attending School Plot (Proportions) | Final Model Output |
 |-------------------------------------|--------------------|
-|  <img width="650" height="449" alt="Screenshot 2025-07-19 at 7 52 34 AM" src="https://github.com/user-attachments/assets/f05ba380-27ca-424f-97b0-95fadbb47c66" /> | <img width="592" height="540" alt="Screenshot 2025-07-20 at 7 44 15 PM" src="https://github.com/user-attachments/assets/669ef45c-8cf0-4ff7-a5c2-03cdf6599f42" /> | 
+|  <img width="650" height="449" alt="Screenshot 2025-07-19 at 7 52 34 AM" src="https://github.com/user-attachments/assets/f05ba380-27ca-424f-97b0-95fadbb47c66" /> | <img width="601" height="540" alt="Screenshot 2025-07-20 at 9 01 59 PM" src="https://github.com/user-attachments/assets/6f58bb52-5a19-4862-b0a8-c6f7ec8a759f" />| 
+
 
 There are main effects of Relatedness and Age in the model, but they are qualified by their interaction. Thus, these main effects only apply to children that are 3 years old but most likely not to older children. There is no main effect of sex.
 
 
+
 | Predicted Probabilities Plot|
 |-----------------------------|
-| <img width="538" height="348" alt="Screenshot 2025-07-20 at 7 45 32 PM" src="https://github.com/user-attachments/assets/2c62c09f-ab41-4d82-b006-9f74f3a0125a" />  |
+| <img width="553" height="370" alt="Screenshot 2025-07-20 at 9 11 09 PM" src="https://github.com/user-attachments/assets/f4f77c4d-78c6-4053-b37e-f7c39a6ffa09" />|
 
 Here we see that younger children who are probands are more likely to be attending school than their siblings, however, when looking at older children, we see that this relationship reverses. 
 
