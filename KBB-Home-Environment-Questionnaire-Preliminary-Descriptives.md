@@ -60,37 +60,83 @@ Additionally, we will be running logistic regressions to look for main effects o
 
 Below we will plot descriptives of the data by creating groups with level combinations of Age (3-18), Sex (M,F), and Relatedness (Proband, Sibling), and calculating the proportion of the event being true for these groups. This will be followed by the results of the final model. Lastly, the `plot_model()` function plot will be showed to look at the predicted probabilities of the event being true across age for both probands and their siblings. 
 
-**Age was not centered**. There is not really a reason to center it, all this would do is change the estimates to represent differences when age is at the average instead of at 3 years old. The predicted probability graphs express the exact same information except across all levels of Age instead of one like the intercept does. The SE from the graphs should inform us at what ages we see differences between proband and sibling (if the interaction is significant). 
+**Interpretation of the models:** The following models are all logistic regressions- thus all of the estimates are presented as log odds, which can then be exponentiated (along with their confident intervals), to produce odd ratios (OR). Since each final model will have the variables Relatedness, Sex, and Age (**not centered**), the interpretation of the intercept will represent the log-odds of the even occurring (ex: school attendance), for a child who is a sibling (not DD), who is a female, and who is 3 years old. This is very important since, if significant age and relatedness interactions are present, then the **interpretation of the estimate effect of being a proband only applies at the age of 3 years old** and will vary at different ages. Thus, this is where the `plot_model()` graph and it's standard errors will become very important for the data interpretation. 
+
+**Important note:** The output of these models are essentially better (more accurate) than the descriptives reported above. For example, if there is a significant age and relatedness status interaction, and it turns out in our data there are more older children for one group than another, then that means after controlling for the effect of age, the estimate for relatedness could flip to the other side! This is what occurred for school attendance, the plots show that for most age levels proband children are less likely to attend school, which contradicts the findings from above!
 
 ### Attending School
 
-
-| Attending School Plot (Proportions) | Predicted Probabilities Plot |
+| Attending School Plot (Proportions) | Final Model Output |
 |-------------------------------------|--------------------|
 |  <img width="650" height="449" alt="Screenshot 2025-07-19 at 7 52 34 AM" src="https://github.com/user-attachments/assets/f05ba380-27ca-424f-97b0-95fadbb47c66" /> | <img width="592" height="540" alt="Screenshot 2025-07-20 at 7 44 15 PM" src="https://github.com/user-attachments/assets/669ef45c-8cf0-4ff7-a5c2-03cdf6599f42" /> | 
 
-| Final Model Output |
-|--------------------|
-| 
-
-<img width="538" height="348" alt="Screenshot 2025-07-20 at 7 45 32 PM" src="https://github.com/user-attachments/assets/2c62c09f-ab41-4d82-b006-9f74f3a0125a" />
+There are main effects of Relatedness and Age in the model, but they are qualified by their interaction. Thus, these main effects only apply to children that are 3 years old but most likely not to older children. There is no main effect of sex.
 
 
-| Ever Enrolled in School Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
-|--------------------------------------------|-----------------------------------------|  
-| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 56 22 AM" src="https://github.com/user-attachments/assets/8f88715b-02b2-4cdc-a095-954d64f46895" /> |  |     |
+| Predicted Probabilities Plot|
+|-----------------------------|
+| <img width="538" height="348" alt="Screenshot 2025-07-20 at 7 45 32 PM" src="https://github.com/user-attachments/assets/2c62c09f-ab41-4d82-b006-9f74f3a0125a" />  |
+
+Here we see that younger children who are probands are more likely to be attending school than their siblings, however, when looking at older children, we see that this relationship reverses. 
 
 
-| Problems at School Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
-|---------------------------------------|------------------------------------|  
-| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 57 35 AM" src="https://github.com/user-attachments/assets/85299c76-7194-47d7-81f1-9277ccef711b" /> |  |     |
+### Ever Enrolled in School
 
-| Skipped Grade Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
-|----------------------------------|-------------------------------|  
-| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 59 02 AM" src="https://github.com/user-attachments/assets/2f76c9e6-252e-4bec-857c-56ee49da8764" /> |  |     |
+| Ever Enrolled in School Plot (Proportions) | Final Model Output |
+|--------------------------------------------|--------------------|  
+| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 56 22 AM" src="https://github.com/user-attachments/assets/8f88715b-02b2-4cdc-a095-954d64f46895" /> | <img width="610" height="540" alt="Screenshot 2025-07-20 at 8 28 42 PM" src="https://github.com/user-attachments/assets/02282188-a273-4951-b774-b25c57ed346e" /> |
 
 
-| Repeated a Grade Plot (Proportions) | Final Model Output | Predicted Probabilities Plot |
-|-------------------------------------|----------------------------------|
-| <img width="861" height="447" alt="Screenshot 2025-07-19 at 8 05 16 AM" src="https://github.com/user-attachments/assets/c1ddf4f2-42c8-4730-97e3-5a43e7e070aa" /> |  |     |
+There are main effects of Relatedness and Age in the model, but they are qualified by their interaction. Thus, these main effects only apply to children that are 3 years old but most likely not to older children. There is no main effect of sex.
 
+
+| Predicted Probabilities Plot|
+|-----------------------------|
+| <img width="549" height="358" alt="Screenshot 2025-07-20 at 8 22 47 PM" src="https://github.com/user-attachments/assets/ee4a86db-6c71-4910-808d-b580b498e1ab" /> |
+
+
+Here we see that younger children who are probands are more likely to be ever enrolled in school than their siblings, however, when looking at older children, we see that this relationship reverses. 
+
+
+### Problems at School 
+
+| Problems at School Plot (Proportions) | Final Model Output | 
+|---------------------------------------|--------------------|  
+| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 57 35 AM" src="https://github.com/user-attachments/assets/85299c76-7194-47d7-81f1-9277ccef711b" /> |  <img width="579" height="510" alt="Screenshot 2025-07-20 at 8 29 26 PM" src="https://github.com/user-attachments/assets/0c4779dd-4046-4521-b1e9-3505b16763dc" /> |
+
+There is a main effect of age and no main effects of relateness or sex. We see that as age increases, there is a higher probability of the child having problems at school. 
+
+| Predicted Probabilities Plot|
+|-----------------------------|
+| <img width="549" height="337" alt="Screenshot 2025-07-20 at 8 26 37 PM" src="https://github.com/user-attachments/assets/00e73f3f-c0f3-4f38-abac-abfa009f8842" /> |
+
+Here we see that older children, irrespective of being proband or not, are more likely to have problems at school than younger children. 
+
+### Skipped a Grade
+
+| Skipped Grade Plot (Proportions) | Final Model Output | 
+|----------------------------------|--------------------|  
+| <img width="842" height="447" alt="Screenshot 2025-07-19 at 7 59 02 AM" src="https://github.com/user-attachments/assets/2f76c9e6-252e-4bec-857c-56ee49da8764" /> |  <img width="588" height="510" alt="Screenshot 2025-07-20 at 8 30 03 PM" src="https://github.com/user-attachments/assets/841c31d5-2d72-4d9e-b951-ba29b6e50633" /> |
+
+There are no main effects of relatedness, sex, or age on repeating a grade. However, it is unlikely overall for a child to skip a grade based on the estimate of the intercept. 
+
+
+| Predicted Probabilities Plot|
+|-----------------------------|
+| <img width="538" height="332" alt="Screenshot 2025-07-20 at 8 27 09 PM" src="https://github.com/user-attachments/assets/a9db0119-22f3-4779-8282-8dcd4d25dbf7" />  |
+ 
+This graph is not very meaningful since there are no significant main effect, but we can kinda see that the probability of skipping a grade seems to be higher when children are older than younger, which makes sense. 
+
+### Repeated a Grade
+
+| Repeated a Grade Plot (Proportions) | Final Model Output |
+|-------------------------------------|--------------------|
+| <img width="861" height="447" alt="Screenshot 2025-07-19 at 8 05 16 AM" src="https://github.com/user-attachments/assets/c1ddf4f2-42c8-4730-97e3-5a43e7e070aa" /> | <img width="601" height="510" alt="Screenshot 2025-07-20 at 8 30 29 PM" src="https://github.com/user-attachments/assets/699fc33f-3198-4c9b-aec9-98fc55fb58bf" /> |
+
+There is a main effect of relatedness and age. There is no main effect of sex nor did including an age by relatedness interaction include model fit. Thus, the estimates here should apply to children of all ages. The main effect of relatedness shows that probands are more likely to repeat a grade than their siblings (OR = 1.44 = odds are 44% more likely). Additionally, older children are also more likely to repeat a grade than younger children (OR = 1.31 = odds are 33% more likely for each increase in age by 1 year). 
+
+| Predicted Probabilities Plot|
+|-----------------------------|
+| <img width="536" height="339" alt="Screenshot 2025-07-20 at 8 27 58 PM" src="https://github.com/user-attachments/assets/158ba1c9-d7e6-4e19-b0df-2a6eb3094220" /> |
+
+Here we see that probands tend to be more likely to repeat a grade compared to siblings across all ages. Interestingly, older children are more than 50% likely to repeat a grade, showing that this is common. 
