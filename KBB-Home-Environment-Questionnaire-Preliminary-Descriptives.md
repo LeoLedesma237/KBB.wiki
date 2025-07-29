@@ -106,6 +106,11 @@ There are main effects of Age (linear and quadratic) in the model, **no main eff
 
 There are no differences between probands and siblings present in the predicted probabilities, but it does seem like it is less for probands for when they are older. 
 
+
+| Contingency Table |
+|-------------------|
+| <img width="1095" height="125" alt="Screenshot 2025-07-29 at 12 59 01 AM" src="https://github.com/user-attachments/assets/cbc67209-5f62-4699-a2c4-e22a0a9937e7" /> |
+
 ### Problems at School 
 
 | Problems at School Plot (Proportions) | Final Model Output | 
@@ -135,6 +140,11 @@ There are **no main effects of relatedness**, sex, or age on repeating a grade. 
  
 
 This graph is not very meaningful since there are no significant main effects, but we can kinda see that the probability of skipping a grade seems to be higher when children are older than younger, which makes sense. 
+
+| Contingency Table |
+|-------------------|
+| <img width="1095" height="125" alt="Screenshot 2025-07-29 at 12 59 39 AM" src="https://github.com/user-attachments/assets/342c4ed1-1697-4d59-9733-45a6cf670f6b" /> |
+
 
 ### Repeated a Grade
 
