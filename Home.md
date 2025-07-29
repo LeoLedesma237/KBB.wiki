@@ -108,6 +108,12 @@ This section covers all of the scripts used to get through the screening scoring
 - Visualizing the MMN in R: [KBB Visualizing the MMN](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Visualizing-the-MMN) 
 
 
+# Full KBB Dry EEG Cleaning and Processing
+The following links cover the sections or chunks of code that are present in the main script that cleans and processes the EEG data for the KBB project. 
+- Cleaning the resting-state EEG data: [KBB Cleaning resting state EEG MainScript](https://github.com/LeoLedesma237/KBB/wiki/KBB-Cleaning-resting-state-EEG-MainScript)
+
+
+
 # Identifying EEG Sample
 
 - This is the first attempt to identify who from our recruited subjects is eligible for dry-EEG: [KBB dry-EEG Sample Redesign](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-dry%E2%80%90EEG-Sample-Redesign)
