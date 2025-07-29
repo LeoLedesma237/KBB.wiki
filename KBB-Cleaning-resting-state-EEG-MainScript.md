@@ -39,7 +39,7 @@ The dry-EEG cleaning is done through one custom made function named `clean_dry_r
 Basically, this script parallel processes EEG data in manageable chunks and does the following (This may be slightly off so make sure to check the code inside this custom function):
 1. Load in the EEG data
 2. Converts the EEG data into double (doubling the data)
-3. Obtain the data the recording was collected on
+3. Obtain the date the recording was collected on
 4. Band-Pass filter
 5. Average amplitude range (before cleaning)
 6. Bad channel detection and interpolation
