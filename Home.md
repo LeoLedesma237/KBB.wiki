@@ -113,7 +113,7 @@ This section covers all of the scripts used to get through the screening scoring
 The following links cover the sections or chunks of code that are present in the main script that cleans and processes the EEG data for the KBB project. 
 - Cleaning the resting-state EEG data: [KBB Cleaning resting state EEG MainScript](https://github.com/LeoLedesma237/KBB/wiki/KBB-Cleaning-resting-state-EEG-MainScript)
 - Cleaning the MMN and CPT EEG data: [KBB Cleaning the MMN and CPT EEG Data MainScript](https://github.com/LeoLedesma237/KBB/wiki/KBB-Cleaning-the-MMN-and-CPT-EEG-Data-MainScript)
-
+- Generating comprehensive EEG QC reports for EEG condition (eyes-open, eyes-closed, MMN, CPT): [KBB Generating Main EEG QC Reports for all Conditions MainScript](https://github.com/LeoLedesma237/KBB/wiki/KBB-Generating-Main-EEG-QC-Reports-for-all-Conditions-MainScript)
 
 # Identifying EEG Sample
 
