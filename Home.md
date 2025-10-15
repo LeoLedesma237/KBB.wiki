@@ -28,6 +28,13 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - Physical Data is also in KoboToolBox, but is unable to be downloaded automatically as well. 
 - EEG and Genetic data are not saved on KoboToolBox
 
+# Part 1: Main Scripts (Screener + Behavioral)
+There are **four main scripts** used to organize, process and score screener and behavioral data in the KBB project. These are the following:
+1. `MainScript_ImportingAllDatafromKoboToolBoxandScoringIt.R`: Here we able to use code to go into KoboToolBox and extract screener and behavioral data that were collected on tablets from testers out on the field. As long as the tester uploads the data they collected to the website, we should be able to access and extract it. Once saved within the R Global Environment as a dataset, we can save the raw data locally on the TIMES sever and call for other functions that score each of the behavioral data separately. The processed (cleaned) and scored datasets are also saved on the TIMES sever.  
+2. `MainScript_ScoringAndMatchigCFM.R`: This script is used to identify children that were screened that are eligible to participate in the study. This script is partially automatic, meaning that the pair matching of children who are eligible and giving IDs is all done manually but relies partly on code. Eligible pairs are given an ID and saved on a separate excel file. 
+3. `MainScript_CreatingMasterSheetofScoredAssessments.R`: This script loads in all scored behavioral files that were saved separately and combines them into one dataset called 'full_dataxlsx'  
+4. `MainScript_GeneratingChildIndividualizedReports.R`: This is a for loop that automatically generates an individualized report using code within an Rmarkdown file for child IDs specified within an excel file. 
+
 # Screening
 
 This section covers all of the scripts used to get through the screening scoring process. The **WorkFlow Part 2** script calls several of the scripts above, thus you can start at that code and go from there. 
